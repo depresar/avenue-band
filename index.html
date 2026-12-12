@@ -216,11 +216,12 @@
 <!-- О группе -->
 <section class="band section" id="about">
   <div class="glow glow--l"></div>
-  <img src="assets/img/brush-1.svg" alt="" class="band__brush band__brush--1" aria-hidden="true">
-  <img src="assets/img/brush-2.svg" alt="" class="band__brush band__brush--2" aria-hidden="true">
   <div class="container">
     <h2 class="title reveal" data-split>О группе</h2>
     <p class="subtitle reveal">Восемь характеров, одна энергия на сцене</p>
+    <div class="band__frame">
+    <img src="assets/img/brush-1.svg" alt="" class="band__brush band__brush--1" aria-hidden="true">
+    <img src="assets/img/brush-2.svg" alt="" class="band__brush band__brush--2" aria-hidden="true">
     <div class="band__grid">
       <article class="member reveal">
         <div class="member__photo"><img src="assets/img/m-mike.webp" alt="Майк Раевский" loading="lazy"></div>
@@ -292,6 +293,7 @@
         </div>
       </article>
     </div>
+    </div>
   </div>
 </section>
 
@@ -314,23 +316,23 @@
       <h2 class="title title--left reveal" data-split>Отзывы</h2>
       <p class="subtitle subtitle--left reveal">Реальные истории и искренние слова тех, кто работал с нами</p>
     </div>
-    <div class="reviews__grid">
-      <article class="review reveal">
+    <div class="reviews__grid reveal">
+      <article class="review">
         <div class="stars" aria-label="5 из 5">★★★★★</div>
         <p>Добрый день! Огромное спасибо вашей команде! Всё прошло на высоте! Я хотела, чтобы ваша группа стала главным «гвоздём» моего юбилея — так и было! Вы профессионалы, чувствуете атмосферу. Вы классные!</p>
         <footer><b>Оксана</b><span>День рождения</span></footer>
       </article>
-      <article class="review reveal">
+      <article class="review">
         <div class="stars" aria-label="5 из 5">★★★★★</div>
         <p>Что такое Avenue Band? Это когда те, кто не танцует никогда, сегодня танцуют весь вечер. Это группа с сумасшедшей энергетикой, ярким вокалом и бархатной любовью к своим слушателям.</p>
         <footer><b>Арина</b><span>Организатор мероприятий</span></footer>
       </article>
-      <article class="review reveal">
+      <article class="review">
         <div class="stars" aria-label="5 из 5">★★★★★</div>
         <p>Спасибо вам за праздник! Сегодня весь день звонят и пишут друзья, и у всех звучит одна и та же фраза: «Группа огнище». Невероятно талантливы, замечательно держите публику и не даёте сидеть на месте. Ещё раз огромное спасибо!</p>
         <footer><b>Сергей</b><span>Корпоратив</span></footer>
       </article>
-      <article class="review reveal">
+      <article class="review">
         <div class="stars" aria-label="5 из 5">★★★★★</div>
         <p>От всей души благодарим Avenue Band за волшебную музыку на нашей свадьбе! Знакомые песни прозвучали по-особенному — с живыми инструментами, душой и драйвом. Танцпол зажигал, а трогательные моменты стали ещё душевнее. Спасибо за профессионализм и атмосферу!</p>
         <footer><b>Дарья</b><span>Невеста</span></footer>
@@ -409,7 +411,7 @@
   <div class="modal__box modal__box--form">
     <button class="modal__close" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="booking__side">
-      <img src="assets/img/format-big.webp" alt="" loading="lazy">
+      <img src="assets/img/look-1.webp" alt="" loading="lazy">
     </div>
     <form class="booking__form" id="bookingForm" novalidate>
       <h3 id="bookingTitle">Забронировать дату</h3>
