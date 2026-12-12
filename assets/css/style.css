@@ -162,8 +162,7 @@ body.is-ready .hero__title .line>span{transform:none}
   .hero__media{right:24%;-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}
   .hero__shade{background:linear-gradient(0deg,var(--bg) 0%,rgba(12,10,13,0) 35%),linear-gradient(180deg,rgba(12,10,13,.7) 0%,rgba(12,10,13,0) 22%)}
   .hero__img{object-position:50% 30%}
-  .badge{left:auto;right:var(--gutter);top:clamp(96px,13vh,130px);bottom:auto;width:116px;height:116px}
-  .badge__core{width:68px;height:68px;font-size:12px}
+  .badge{bottom:44px}
   .hero__content{padding-top:clamp(240px,30vh,300px);padding-bottom:110px}
 }
 
@@ -449,7 +448,6 @@ body.is-ready .hero__title .line>span{transform:none}
   .reveal,.title .char{opacity:1;transform:none}
 }
 
-@media (min-width:1320px){.badge{right:calc((100vw - var(--container))/2)}}
 /* на тач-устройствах убираем «залипающие» hover-сдвиги */
 @media (hover:none){
   .reel:hover,.review:hover,.fcard:hover,.btn:hover,.socials a:hover{transform:none!important}
