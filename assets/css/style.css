@@ -270,8 +270,7 @@ body.is-ready .hero__title .line>span{transform:none}
 
 /* ============ Отзывы ============ */
 .reviews{overflow:hidden}
-.reviews__head{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:20px 50px;position:relative;z-index:1}
-.reviews__head .subtitle{margin:0;max-width:380px}
+.reviews__head{position:relative;z-index:1}
 .reviews__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(36px,5vw,64px);position:relative;z-index:1}
 .review{display:flex;flex-direction:column;padding:28px 24px;border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .6s var(--ease),border-color .4s}
 .review::before{content:"“";position:absolute;right:16px;top:-16px;font:900 130px/1 var(--head);color:rgba(255,20,20,.18);transition:transform .6s var(--ease)}
@@ -339,24 +338,30 @@ body.is-ready .hero__title .line>span{transform:none}
 .booking__side{position:relative;min-height:100%}
 .booking__side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .booking__side::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 88%,var(--bg-2))}
-.booking__form{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:14px}
-.booking__form h3{font-size:clamp(22px,2.4vw,30px);padding-right:40px}
-.booking__hint{color:var(--muted);font-size:14px;margin-bottom:6px}
+.booking__form{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:12px;min-width:0}
+.booking__form h3{font-size:clamp(22px,2.4vw,30px);line-height:1.1;padding-right:56px}
+.booking__hint{color:var(--muted);font-size:14px;line-height:1.5;margin:-2px 0 8px}
+.booking__label{margin-top:6px;color:var(--muted);font:700 11px/1 var(--head);text-transform:uppercase;letter-spacing:.08em}
 .field{position:relative}
-.field input{width:100%;height:56px;padding:20px 18px 6px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font:500 15px var(--body);outline:0;transition:border-color .3s,background .3s;color-scheme:dark}
+.field{min-width:0}
+.field input{display:block;width:100%;min-width:0;max-width:100%;height:56px;margin:0;-webkit-appearance:none;appearance:none;padding:20px 18px 6px;line-height:28px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font:500 15px var(--body);outline:0;transition:border-color .3s,background .3s;color-scheme:dark}
 .field input:focus{border-color:var(--red);background:rgba(255,255,255,.06)}
 .field label{position:absolute;left:19px;top:18px;color:var(--muted);font-size:15px;pointer-events:none;transition:transform .3s var(--ease),font-size .3s,top .3s}
-.field input:focus+label,.field input:not(:placeholder-shown)+label,.field label.is-fixed{top:8px;font-size:11px;letter-spacing:.03em}
+.field label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 38px)}
+.field input:focus+label,.field:not(.field--date) input:not(:placeholder-shown)+label,.field--date.has-value label{top:8px;font-size:11px;letter-spacing:.03em}
+.field--date input::-webkit-date-and-time-value{text-align:left;min-height:28px}
+.field--date input::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.6;cursor:pointer}
+.field--date:not(.has-value) input:not(:focus)::-webkit-datetime-edit{color:transparent}
 .field.is-error input{border-color:#ff5050;animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{cursor:pointer}
 .chips input{position:absolute;opacity:0;pointer-events:none}
 .chips span{display:inline-block;padding:11px 16px;border-radius:999px;border:1.5px solid var(--line);font:600 13px var(--body);transition:all .3s}
 .chips input:checked+span{background:var(--red);border-color:var(--red)}
 .chips input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--muted);cursor:pointer}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--muted);cursor:pointer;margin:6px 0 4px}
 .check input{accent-color:var(--red);width:18px;height:18px;margin:1px 0 0;flex:0 0 auto}
 .check a{color:#fff;text-decoration:underline;text-underline-offset:2px}
 .booking__done{padding:18px;border-radius:16px;background:rgba(43,220,99,.08);border:1px solid rgba(43,220,99,.3)}
@@ -437,7 +442,6 @@ body.is-ready .hero__title .line>span{transform:none}
 }
 @media (max-width:480px){
   .stat{aspect-ratio:1/1.05}
-  .member{padding:10px 0}
   .member__photo{flex-basis:96px}
   .field-row{grid-template-columns:1fr}
   .coverflow__stage{height:420px}
@@ -453,3 +457,18 @@ body.is-ready .hero__title .line>span{transform:none}
   .reel:hover,.review:hover,.fcard:hover,.btn:hover,.socials a:hover{transform:none!important}
   .review:hover::before{transform:none}
 }
+
+/* мобильная модалка формы */
+@media (max-width:767px){
+  .modal{padding:10px}
+  .modal__box{max-height:calc(100svh - 20px)}
+  .booking__form{padding:26px 18px 22px}
+  .modal__close{right:10px;top:10px}
+}
+/* на тач-устройствах карточка участника не подсвечивается */
+@media (hover:none){
+  .member:hover{background:none;border-color:transparent}
+  .member:hover .member__photo{box-shadow:0 0 0 3px #fff;border-radius:32%}
+  .member:hover .member__photo img{transform:none}
+}
+@media (max-width:480px){ .member{padding:12px 0} }

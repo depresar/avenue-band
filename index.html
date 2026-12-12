@@ -312,8 +312,8 @@
   <div class="glow glow--r"></div>
   <div class="container">
     <div class="reviews__head">
-      <h2 class="title title--left reveal" data-split>Отзывы</h2>
-      <p class="subtitle subtitle--left reveal">Реальные истории и искренние слова тех, кто работал с нами</p>
+      <h2 class="title reveal" data-split>Отзывы</h2>
+      <p class="subtitle reveal">Реальные истории и искренние слова тех, кто работал с нами</p>
     </div>
     <div class="reviews__grid reveal">
       <article class="review">
@@ -418,11 +418,12 @@
       <div class="field"><input type="text" name="name" id="f-name" placeholder=" " required autocomplete="name"><label for="f-name">Ваше имя</label></div>
       <div class="field"><input type="tel" name="phone" id="f-phone" placeholder=" " required autocomplete="tel" inputmode="tel"><label for="f-phone">Телефон</label></div>
       <div class="field-row">
-        <div class="field"><input type="date" name="date" id="f-date" placeholder=" " required><label for="f-date" class="is-fixed">Дата</label></div>
+        <div class="field field--date"><input type="date" name="date" id="f-date" required><label for="f-date">Дата</label></div>
         <div class="field"><input type="text" name="city" id="f-city" placeholder=" " required><label for="f-city">Город</label></div>
       </div>
-      <div class="field"><input type="text" name="event" id="f-event" placeholder=" " required><label for="f-event">Тип мероприятия (свадьба, корпоратив…)</label></div>
-      <div class="chips" role="radiogroup" aria-label="Формат">
+      <div class="field"><input type="text" name="event" id="f-event" placeholder=" " required><label for="f-event">Тип мероприятия</label></div>
+      <p class="booking__label" id="fmtLabel">Формат</p>
+      <div class="chips" role="radiogroup" aria-labelledby="fmtLabel">
         <label><input type="radio" name="format" value="Большой состав" checked><span>Большой состав</span></label>
         <label><input type="radio" name="format" value="Квартет"><span>Квартет</span></label>
         <label><input type="radio" name="format" value="Трио"><span>Трио</span></label>

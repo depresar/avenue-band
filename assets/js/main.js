@@ -274,6 +274,10 @@
     $('.booking__done', form).hidden = false;
   });
   $$('.field input', form).forEach(i => i.addEventListener('input', () => i.closest('.field').classList.remove('is-error')));
+  const dateIn = $('#f-date');
+  const syncDate = () => dateIn.closest('.field').classList.toggle('has-value', !!dateIn.value);
+  ['input', 'change', 'blur'].forEach(ev => dateIn.addEventListener(ev, syncDate));
+  syncDate();
 
   /* ---------- Большая надпись в подвале по ширине экрана ---------- */
   const mega = $('.footer__mega'), megaTxt = $('.footer__mega span');
