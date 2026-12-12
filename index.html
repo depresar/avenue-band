@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кавер-группа Avenue Band — живая музыка на ваше мероприятие</title>
+<meta name="description" content="Кавер-группа Avenue Band: концертная деятельность и музыкальное сопровождение мероприятий любого характера. Свадьбы, корпоративы, дни рождения. Трио, квартет, большой состав с духовой секцией.">
+<meta name="theme-color" content="#0c0a0d">
+<meta property="og:title" content="Кавер-группа Avenue Band">
+<meta property="og:description" content="Живая музыка для свадеб, корпоративов и праздников. Более 1000 выступлений.">
+<meta property="og:image" content="assets/img/hero.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preload" href="assets/fonts/unbounded-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hero.webp" as="image" media="(min-width: 768px)">
+<link rel="preload" href="assets/img/hero-mobile.webp" as="image" media="(max-width: 767px)">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="is-loading">
+
+<!-- Прелоадер -->
+<div class="preloader" aria-hidden="true">
+  <img src="assets/img/logo.webp" alt="" class="preloader__logo">
+  <div class="preloader__bar"><span></span></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Шапка -->
+<header class="header" id="header">
+  <div class="header__inner">
+    <a href="#top" class="header__logo" aria-label="Avenue Band — наверх">
+      <img src="assets/img/logo.webp" alt="Avenue Band" width="44" height="44">
+      <span>Avenue<br>Band</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <a href="#about">О группе</a>
+      <a href="#format">Форматы</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contact">Контакты</a>
+      <a href="tel:+79053244422" class="nav__phone-mobile">+7 905 324-44-22</a>
+    </nav>
+    <div class="header__actions">
+      <a href="tel:+79053244422" class="header__phone">
+        <span class="header__phone-dot"></span>+7 905 324-44-22
+      </a>
+      <button class="btn btn--sm" data-open="booking">Забронировать</button>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__media">
+    <picture>
+      <source media="(max-width: 767px)" srcset="assets/img/hero-mobile.webp">
+      <img src="assets/img/hero.webp" alt="Музыканты кавер-группы Avenue Band" class="hero__img">
+    </picture>
+    <div class="hero__shade"></div>
+  </div>
+  <div class="hero__content container">
+    <p class="hero__eyebrow reveal">Кавер-группа</p>
+    <h1 class="hero__title">
+      <span class="line"><span>Avenue</span></span>
+      <span class="line line--accent"><span>Band</span></span>
+    </h1>
+    <ul class="hero__tags reveal">
+      <li>Концертная деятельность</li>
+      <li>Музыкальное сопровождение мероприятий любого характера</li>
+    </ul>
+    <div class="hero__cta reveal">
+      <button class="btn" data-open="booking">Забронировать дату</button>
+      <a href="#format" class="btn btn--ghost">Смотреть форматы</a>
+    </div>
+  </div>
+  <button class="badge" data-open="booking" aria-label="Забронировать">
+    <svg viewBox="0 0 120 120" class="badge__ring" aria-hidden="true">
+      <defs><path id="circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+      <text><textPath href="#circle">Бронь • живой звук • бронь • живой звук •</textPath></text>
+    </svg>
+    <span class="badge__core">Бронь</span>
+  </button>
+  <a href="#stats" class="hero__scroll" aria-label="Листать вниз"><span></span></a>
+</section>
+
+<!-- Бегущая строка -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>Свадьбы</span><i>✦</i><span>Корпоративы</span><i>✦</i><span>Дни рождения</span><i>✦</i><span>Юбилеи</span><i>✦</i><span>Концерты</span><i>✦</i><span>100% живой звук</span><i>✦</i>
+    <span>Свадьбы</span><i>✦</i><span>Корпоративы</span><i>✦</i><span>Дни рождения</span><i>✦</i><span>Юбилеи</span><i>✦</i><span>Концерты</span><i>✦</i><span>100% живой звук</span><i>✦</i>
+  </div>
+</div>
+
+<!-- Цифры -->
+<section class="stats" id="stats">
+  <div class="stat reveal">
+    <img src="assets/img/stat-1.webp" alt="" loading="lazy">
+    <div class="stat__body"><b class="counter" data-to="10" data-prefix="&gt;">&gt;10</b><span>лет на сцене</span></div>
+  </div>
+  <div class="stat reveal">
+    <img src="assets/img/stat-2.webp" alt="" loading="lazy">
+    <div class="stat__body"><b class="counter" data-to="3">3</b><span>формата<br>состава группы</span></div>
+  </div>
+  <div class="stat reveal">
+    <img src="assets/img/stat-3.webp" alt="" loading="lazy">
+    <div class="stat__body"><b class="counter" data-to="1000" data-suffix="+">1000+</b><span>успешных<br>выступлений</span></div>
+  </div>
+  <div class="stat reveal">
+    <img src="assets/img/stat-4.webp" alt="" loading="lazy">
+    <div class="stat__body"><b class="counter" data-to="100" data-suffix="%">100%</b><span>живое звучание</span></div>
+  </div>
+</section>
+
+<!-- Форматы -->
+<section class="formats section" id="format">
+  <div class="glow glow--l"></div><div class="glow glow--r"></div>
+  <div class="container">
+    <h2 class="title reveal" data-split>Форматы</h2>
+    <p class="subtitle reveal">Подберём состав под ваш зал, бюджет и настроение вечера</p>
+    <div class="formats__grid">
+      <article class="fcard reveal" data-tilt>
+        <button class="fcard__media" data-video="assets/video/456240162.mp4" data-poster="assets/img/format-big.webp" aria-label="Смотреть видео: большой состав">
+          <img src="assets/img/format-big.webp" alt="Большой состав Avenue Band" loading="lazy">
+          <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+        <h3 class="fcard__title">Большой состав</h3>
+        <p class="fcard__lead">Духовая секция + 2 вокалиста</p>
+        <p class="fcard__text">Полноценное шоу с мощным живым звучанием и сценической энергетикой. Идеально для крупных мероприятий, свадеб и корпоративов.</p>
+        <p class="fcard__inc"><b>Включает:</b> вокал, духовые инструменты, ритм-секцию, полный live-бэнд.</p>
+        <button class="btn btn--block" data-open="booking" data-format="Большой состав">Забронировать</button>
+      </article>
+      <article class="fcard reveal" data-tilt>
+        <button class="fcard__media" data-video="assets/video/456240282.mp4" data-start="140" data-poster="assets/img/format-quartet.webp" aria-label="Смотреть видео: квартет">
+          <img src="assets/img/format-quartet.webp" alt="Квартет Avenue Band" loading="lazy">
+          <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+        <h3 class="fcard__title">Квартет</h3>
+        <p class="fcard__lead">Инструментальное сопровождение</p>
+        <p class="fcard__text">Фоновая живая музыка для встречи гостей и создания атмосферы. Идеально для welcome-зоны, фуршета и начала мероприятия.</p>
+        <p class="fcard__inc"><b>Включает:</b> инструментальное исполнение без вокала — акустическое или лёгкое live-сопровождение.</p>
+        <button class="btn btn--block" data-open="booking" data-format="Квартет">Забронировать</button>
+      </article>
+      <article class="fcard reveal" data-tilt>
+        <button class="fcard__media" data-video="assets/video/456240349.mp4" data-poster="assets/img/format-trio.webp" aria-label="Смотреть видео: трио">
+          <img src="assets/img/format-trio.webp" alt="Трио Avenue Band" loading="lazy">
+          <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+        <h3 class="fcard__title">Трио</h3>
+        <p class="fcard__lead">Компактный формат</p>
+        <p class="fcard__text">Минимальный состав с максимальной музыкальной выразительностью. Подходит для камерных мероприятий, небольших залов и частных событий.</p>
+        <p class="fcard__inc"><b>Включает:</b> вокал, клавишные или гитару, ритм-секцию (состав адаптируется).</p>
+        <button class="btn btn--block" data-open="booking" data-format="Трио">Забронировать</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Видео -->
+<section class="reels section section--tight" id="video">
+  <div class="container reels__head">
+    <h2 class="title title--sm reveal" data-split>Живьём</h2>
+    <div class="reels__nav">
+      <button class="arrow" data-scroll="-1" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="arrow" data-scroll="1" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="reels__track" id="reels">
+    <button class="reel" data-video="assets/video/456240351.mp4"><video muted loop playsinline preload="none" poster="assets/video/poster/456240351.jpg" data-src="assets/video/456240351.mp4"></video><span class="play play--sm"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+    <button class="reel" data-video="assets/video/456240344.mp4"><video muted loop playsinline preload="none" poster="assets/video/poster/456240344.jpg" data-src="assets/video/456240344.mp4"></video><span class="play play--sm"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+    <button class="reel" data-video="assets/video/456240354.mp4"><video muted loop playsinline preload="none" poster="assets/video/poster/456240354.jpg" data-src="assets/video/456240354.mp4"></video><span class="play play--sm"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+    <button class="reel" data-video="assets/video/456240327.mp4"><video muted loop playsinline preload="none" poster="assets/video/poster/456240327.jpg" data-src="assets/video/456240327.mp4"></video><span class="play play--sm"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+    <button class="reel" data-video="assets/video/456240162.mp4"><video muted loop playsinline preload="none" poster="assets/video/poster/456240162.jpg" data-src="assets/video/456240162.mp4"></video><span class="play play--sm"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+  </div>
+</section>
+
+<!-- Наши образы + галерея -->
+<section class="looks section" id="gallery">
+  <div class="container">
+    <h2 class="title reveal" data-split>Наши образы</h2>
+    <p class="subtitle reveal">Подстроимся под стиль и дресс-код вашего события</p>
+  </div>
+  <div class="coverflow reveal" id="coverflow">
+    <div class="coverflow__stage">
+      <img src="assets/img/look-1.webp" alt="Образ Avenue Band" draggable="false">
+      <img src="assets/img/look-2.webp" alt="Образ Avenue Band" draggable="false">
+      <img src="assets/img/look-3.webp" alt="Образ Avenue Band" draggable="false">
+      <img src="assets/img/look-4.webp" alt="Образ Avenue Band" draggable="false">
+      <img src="assets/img/look-5.webp" alt="Образ Avenue Band" draggable="false">
+      <img src="assets/img/look-6.webp" alt="Образ Avenue Band" draggable="false">
+      <img src="assets/img/look-7.webp" alt="Образ Avenue Band" draggable="false">
+    </div>
+    <div class="coverflow__ctrl">
+      <button class="arrow" data-cf="-1" aria-label="Предыдущий образ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="coverflow__dots"></div>
+      <button class="arrow" data-cf="1" aria-label="Следующий образ"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="gallery reveal" id="galleryBox">
+      <div class="gallery__main">
+        <img src="assets/img/gal-1.webp" alt="Выступление Avenue Band" class="gallery__img" id="galMain">
+        <button class="arrow arrow--float arrow--l" data-gal="-1" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="arrow arrow--float arrow--r" data-gal="1" aria-label="Следующее фото"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <span class="gallery__count" id="galCount">01 / 11</span>
+      </div>
+      <div class="gallery__thumbs" id="galThumbs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- О группе -->
+<section class="band section" id="about">
+  <div class="glow glow--l"></div>
+  <img src="assets/img/brush-1.svg" alt="" class="band__brush band__brush--1" aria-hidden="true">
+  <img src="assets/img/brush-2.svg" alt="" class="band__brush band__brush--2" aria-hidden="true">
+  <div class="container">
+    <h2 class="title reveal" data-split>О группе</h2>
+    <p class="subtitle reveal">Восемь характеров, одна энергия на сцене</p>
+    <div class="band__grid">
+      <article class="member reveal">
+        <div class="member__photo"><img src="assets/img/m-mike.webp" alt="Майк Раевский" loading="lazy"></div>
+        <div class="member__info">
+          <h3>Майк Раевский</h3>
+          <p class="member__role">Вокал</p>
+          <p>Вокал, задор и драйв. Любит любить, рулить и слушать liquid drum. Официально кричит на людей. Не любит жареную печень и ссориться.</p>
+          <p class="member__motto">Aliis inserviendo consumor</p>
+        </div>
+      </article>
+      <article class="member reveal">
+        <div class="member__photo"><img src="assets/img/m-erofeev.webp" alt="Сергей Ерофеев" loading="lazy"></div>
+        <div class="member__info">
+          <h3>Сергей Ерофеев</h3>
+          <p class="member__role">Тромбон</p>
+          <p>Тот самый парень, который делает тромбон не просто медным духовым инструментом, а главным заводным механизмом нашей группы.</p>
+          <p class="member__motto">Вредная привычка — любовь к классической музыке</p>
+        </div>
+      </article>
+      <article class="member reveal">
+        <div class="member__photo"><img src="assets/img/m-olesya.webp" alt="Олеся Ремизова" loading="lazy"></div>
+        <div class="member__info">
+          <h3>Олеся <em>Remizotta</em> Ремизова</h3>
+          <p class="member__role">Вокал</p>
+          <p>Смех, энергия и любовь. Пускает ваши ноги в пляс раньше, чем вы это осознаете. Педантичность и хаос уживаются в ней одновременно — поэтому иногда она личный мем группы.</p>
+          <p class="member__motto">Девиз по жизни: «Дальше — больше»</p>
+        </div>
+      </article>
+      <article class="member reveal">
+        <div class="member__photo"><img src="assets/img/m-morozov.webp" alt="Игорь Морозов" loading="lazy"></div>
+        <div class="member__info">
+          <h3>Игорь Морозов</h3>
+          <p class="member__role">Клавишные</p>
+          <p>Доказательство того, что руки бывают золотыми (волосы тоже). Может звучать мощнее гитары — особенно когда вкладывается на все сто с улыбкой до ушей.</p>
+        </div>
+      </article>
+      <article class="member reveal">
+        <div class="member__photo"><img src="assets/img/m-borisov.webp" alt="Андрей Борисов" loading="lazy"></div>
+        <div class="member__info">
+          <h3>Андрей Борисов</h3>
+          <p class="member__role">Труба</p>
+          <p>Может показаться скромным парнем — но только до тех пор, пока не зазвучит его труба. Выдаёт такое зажигательное соло, что кажется, инструмент вот-вот раскалится добела.</p>
+        </div>
+      </article>
+      <article class="member reveal">
+        <div class="member__photo"><img src="assets/img/m-kuzin.webp" alt="Саша Кузин" loading="lazy"></div>
+        <div class="member__info">
+          <h3>Саша <em>Саня</em> Кузин</h3>
+          <p class="member__role">Гитара</p>
+          <p>Наш гитарист с лучшими руками на свете. Его игра — смесь точности, вдохновения и магии, которая делает каждый трек ярче и глубже.</p>
+        </div>
+      </article>
+      <article class="member reveal">
+        <div class="member__photo"><img src="assets/img/m-savonin.webp" alt="Иван Савонин" loading="lazy"></div>
+        <div class="member__info">
+          <h3>Иван Савонин <em>«Дед»</em></h3>
+          <p class="member__role">Бас, контрабас</p>
+          <p>Бас, контрабас и очень громкий бэк-вокал без микрофона. Характер нордический, не женат. Панк в душе и директор дискотеки вне души. Сколько басов нужно для счастья? Ещё один.</p>
+          <p class="member__motto">Любит нерешаемые задачи</p>
+        </div>
+      </article>
+      <article class="member reveal">
+        <div class="member__photo"><img src="assets/img/m-kupriyanov.webp" alt="Андрей Куприянов" loading="lazy"></div>
+        <div class="member__info">
+          <h3>Андрей <em>Cooper</em> Куприянов</h3>
+          <p class="member__role">Барабаны</p>
+          <p>Эпицентр землетрясения, которое начинается с его первой палочки и заканчивается только тогда, когда он сам решит, что сцена ещё выдержит.</p>
+          <p class="member__motto">Девиз по жизни: «Нормально делай — нормально будет»</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Нам доверяют -->
+<section class="clients section section--tight">
+  <div class="container"><h2 class="title title--sm reveal" data-split>Нам доверяют</h2></div>
+  <div class="clients__marquee reveal" aria-label="Сбер, Мария, Альфа-Банк, Роснефть, МТС, Газпром нефть, Совкомбанк и другие">
+    <div class="clients__track">
+      <img src="assets/img/clients.svg" alt="" loading="lazy">
+      <img src="assets/img/clients.svg" alt="" loading="lazy" aria-hidden="true">
+    </div>
+  </div>
+</section>
+
+<!-- Отзывы -->
+<section class="reviews section" id="reviews">
+  <div class="glow glow--r"></div>
+  <div class="container">
+    <div class="reviews__head">
+      <h2 class="title title--left reveal" data-split>Отзывы</h2>
+      <p class="subtitle subtitle--left reveal">Реальные истории и искренние слова тех, кто работал с нами</p>
+    </div>
+    <div class="reviews__grid">
+      <article class="review reveal">
+        <div class="stars" aria-label="5 из 5">★★★★★</div>
+        <p>Добрый день! Огромное спасибо вашей команде! Всё прошло на высоте! Я хотела, чтобы ваша группа стала главным «гвоздём» моего юбилея — так и было! Вы профессионалы, чувствуете атмосферу. Вы классные!</p>
+        <footer><b>Оксана</b><span>День рождения</span></footer>
+      </article>
+      <article class="review reveal">
+        <div class="stars" aria-label="5 из 5">★★★★★</div>
+        <p>Что такое Avenue Band? Это когда те, кто не танцует никогда, сегодня танцуют весь вечер. Это группа с сумасшедшей энергетикой, ярким вокалом и бархатной любовью к своим слушателям.</p>
+        <footer><b>Арина</b><span>Организатор мероприятий</span></footer>
+      </article>
+      <article class="review reveal">
+        <div class="stars" aria-label="5 из 5">★★★★★</div>
+        <p>Спасибо вам за праздник! Сегодня весь день звонят и пишут друзья, и у всех звучит одна и та же фраза: «Группа огнище». Невероятно талантливы, замечательно держите публику и не даёте сидеть на месте. Ещё раз огромное спасибо!</p>
+        <footer><b>Сергей</b><span>Корпоратив</span></footer>
+      </article>
+      <article class="review reveal">
+        <div class="stars" aria-label="5 из 5">★★★★★</div>
+        <p>От всей души благодарим Avenue Band за волшебную музыку на нашей свадьбе! Знакомые песни прозвучали по-особенному — с живыми инструментами, душой и драйвом. Танцпол зажигал, а трогательные моменты стали ещё душевнее. Спасибо за профессионализм и атмосферу!</p>
+        <footer><b>Дарья</b><span>Невеста</span></footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Подвал -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="cta reveal">
+      <img src="assets/img/form-bg.webp" alt="" class="cta__bg" loading="lazy">
+      <div class="cta__body">
+        <h2 class="cta__title">Сделаем ваш праздник громким</h2>
+        <p>Оставьте заявку — свяжемся, уточним детали и подберём формат под ваше событие.</p>
+      </div>
+      <button class="btn btn--lg" data-open="booking">Оставить заявку</button>
+    </div>
+
+    <div class="footer__cols">
+      <div class="footer__col">
+        <h4>Навигация</h4>
+        <a href="#about">О группе</a>
+        <a href="#format">Форматы</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#reviews">Отзывы</a>
+      </div>
+      <div class="footer__col">
+        <h4>Форматы</h4>
+        <a href="#format">Большой состав</a>
+        <a href="#format">Квартет</a>
+        <a href="#format">Трио</a>
+      </div>
+      <div class="footer__col footer__col--contacts">
+        <h4>Контакты</h4>
+        <a href="tel:+79053244422" class="footer__phone">+7 905 324-44-22</a>
+        <div class="socials">
+          <a href="https://t.me/avenue_band64" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.8-1.4-1.5zM9.6 14.4l-.4 4.1-1.4-4.6 10.4-6.6-8.6 7.1z"/></svg></a>
+          <a href="https://vk.ru/avenue_band" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24"><path d="M12.8 17.5c-5.5 0-8.6-3.8-8.8-10h2.8c.1 4.6 2.1 6.5 3.7 6.9V7.5h2.6v3.9c1.6-.2 3.3-2 3.8-3.9h2.6c-.4 2.4-2.2 4.2-3.4 4.9 1.3.6 3.3 2.1 4.1 5.1h-2.9c-.6-1.9-2.2-3.4-4.2-3.6v3.6h-.3z"/></svg></a>
+          <a href="tel:+79053244422" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__mega" aria-hidden="true">
+    <img src="assets/img/brush-wide.svg" alt="" class="footer__brush">
+    <span>Avenue Band</span>
+  </div>
+
+  <div class="container footer__bottom">
+    <span>© Все права защищены, 2026</span>
+    <a href="https://авенюбэнд.рф/policy" target="_blank" rel="noopener">Политика обработки данных</a>
+  </div>
+</footer>
+
+<!-- Плавающие кнопки связи -->
+<div class="fab" id="fab">
+  <button class="fab__toggle" aria-label="Связаться с нами" aria-expanded="false">
+    <svg viewBox="0 0 24 24" class="fab__ico-chat"><path d="M4 4h16v12H7l-3 3V4z"/></svg>
+    <svg viewBox="0 0 24 24" class="fab__ico-close"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <div class="fab__list">
+    <a href="https://t.me/avenue_band64" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.8-1.4-1.5zM9.6 14.4l-.4 4.1-1.4-4.6 10.4-6.6-8.6 7.1z"/></svg></a>
+    <a href="https://vk.ru/avenue_band" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24"><path d="M12.8 17.5c-5.5 0-8.6-3.8-8.8-10h2.8c.1 4.6 2.1 6.5 3.7 6.9V7.5h2.6v3.9c1.6-.2 3.3-2 3.8-3.9h2.6c-.4 2.4-2.2 4.2-3.4 4.9 1.3.6 3.3 2.1 4.1 5.1h-2.9c-.6-1.9-2.2-3.4-4.2-3.6v3.6h-.3z"/></svg></a>
+    <a href="tel:+79053244422" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
+  </div>
+</div>
+
+<!-- Модалка: заявка -->
+<div class="modal" id="booking" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__box modal__box--form">
+    <button class="modal__close" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="booking__side">
+      <img src="assets/img/format-big.webp" alt="" loading="lazy">
+    </div>
+    <form class="booking__form" id="bookingForm" novalidate>
+      <h3 id="bookingTitle">Забронировать дату</h3>
+      <p class="booking__hint">Заполните форму — мы перезвоним и ответим на все вопросы.</p>
+      <div class="field"><input type="text" name="name" id="f-name" placeholder=" " required autocomplete="name"><label for="f-name">Ваше имя</label></div>
+      <div class="field"><input type="tel" name="phone" id="f-phone" placeholder=" " required autocomplete="tel" inputmode="tel"><label for="f-phone">Телефон</label></div>
+      <div class="field-row">
+        <div class="field"><input type="date" name="date" id="f-date" placeholder=" " required><label for="f-date" class="is-fixed">Дата</label></div>
+        <div class="field"><input type="text" name="city" id="f-city" placeholder=" " required><label for="f-city">Город</label></div>
+      </div>
+      <div class="field"><input type="text" name="event" id="f-event" placeholder=" " required><label for="f-event">Тип мероприятия (свадьба, корпоратив…)</label></div>
+      <div class="chips" role="radiogroup" aria-label="Формат">
+        <label><input type="radio" name="format" value="Большой состав" checked><span>Большой состав</span></label>
+        <label><input type="radio" name="format" value="Квартет"><span>Квартет</span></label>
+        <label><input type="radio" name="format" value="Трио"><span>Трио</span></label>
+      </div>
+      <label class="check"><input type="checkbox" name="agree" checked required><span>Я даю согласие на обработку персональных данных в соответствии с <a href="https://авенюбэнд.рф/policy" target="_blank" rel="noopener">политикой конфиденциальности</a></span></label>
+      <button type="submit" class="btn btn--block btn--lg">Отправить заявку</button>
+      <div class="booking__done" hidden>
+        <p><b>Спасибо!</b> Заявка готова — выберите, куда её отправить:</p>
+        <div class="booking__links">
+          <a class="btn btn--ghost" id="sendWa" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn--ghost" id="sendTg" href="https://t.me/+79053244422" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn btn--ghost" href="tel:+79053244422">Позвонить</a>
+        </div>
+        <small>Текст заявки скопирован — его можно вставить в чат.</small>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Модалка: видео -->
+<div class="modal modal--video" id="videoModal" role="dialog" aria-modal="true" aria-label="Видео">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__box modal__box--video">
+    <button class="modal__close" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <video controls playsinline id="videoPlayer"></video>
+  </div>
+</div>
+
+<!-- Лайтбокс -->
+<div class="modal modal--light" id="lightbox" role="dialog" aria-modal="true" aria-label="Фото">
+  <div class="modal__backdrop" data-close></div>
+  <button class="modal__close" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <img id="lightboxImg" alt="">
+</div>
+
+<!-- Cookie -->
+<div class="cookie" id="cookie" hidden>
+  <p>Этот сайт использует файлы cookie, чтобы вам было удобнее им пользоваться.</p>
+  <button class="btn btn--sm" id="cookieOk">Хорошо</button>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
