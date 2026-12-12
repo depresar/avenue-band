@@ -91,7 +91,7 @@
     const apply = () => { raf = null; heroImg.style.translate = `${mx * -14}px ${my * -10 + sy * 0.25}px`; };
     const req = () => { if (!raf) raf = requestAnimationFrame(apply); };
     if (canHover) addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; req(); }, { passive: true });
-    addEventListener('scroll', () => { sy = Math.min(scrollY, innerHeight); req(); }, { passive: true });
+    addEventListener('scroll', () => { sy = innerWidth > 767 ? Math.min(scrollY, innerHeight) : 0; req(); }, { passive: true });
   }
 
   /* ---------- 3D-наклон карточек форматов ---------- */
