@@ -290,6 +290,34 @@
   document.fonts ? document.fonts.ready.then(fitMega) : fitMega();
   addEventListener('resize', fitMega);
 
+  /* ---------- Живой звук ---------- */
+  const sound = $('#sound'), audio = $('#liveAudio');
+  let fadeT, resumeAfterVideo = false;
+  const fadeTo = (target, done) => {
+    clearInterval(fadeT);
+    fadeT = setInterval(() => {
+      const v = audio.volume + (target > audio.volume ? 0.05 : -0.05);
+      audio.volume = Math.max(0, Math.min(1, v));
+      if (Math.abs(audio.volume - target) < 0.05) { audio.volume = target; clearInterval(fadeT); done && done(); }
+    }, 40);
+  };
+  const setPlaying = (on) => {
+    sound.classList.toggle('is-playing', on);
+    sound.setAttribute('aria-pressed', on);
+    sound.setAttribute('aria-label', on ? 'Выключить живой звук' : 'Включить живой звук группы');
+    $('.sound__text small', sound).textContent = on ? 'Нажмите, чтобы выключить' : 'Avenue Band — live';
+  };
+  const playLive = () => { audio.volume = 0; audio.play().then(() => { setPlaying(true); fadeTo(0.85); }).catch(() => setPlaying(false)); };
+  const pauseLive = () => { setPlaying(false); fadeTo(0, () => audio.pause()); };
+  sound.addEventListener('click', () => audio.paused || !sound.classList.contains('is-playing') ? playLive() : pauseLive());
+  // на время просмотра видео музыка замолкает, потом продолжает играть
+  $$('[data-video]').forEach(b => b.addEventListener('click', () => {
+    resumeAfterVideo = sound.classList.contains('is-playing');
+    if (resumeAfterVideo) { clearInterval(fadeT); audio.pause(); setPlaying(false); }
+  }));
+  $$('#videoModal [data-close]').forEach(c => c.addEventListener('click', () => { if (resumeAfterVideo) { resumeAfterVideo = false; playLive(); } }));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && resumeAfterVideo) { resumeAfterVideo = false; playLive(); } });
+
   /* ---------- Cookie ---------- */
   const cookie = $('#cookie');
   let seen = false;

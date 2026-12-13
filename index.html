@@ -404,6 +404,16 @@
   </div>
 </div>
 
+<!-- Кнопка живого звука -->
+<button class="sound" id="sound" aria-pressed="false" aria-label="Включить живой звук группы">
+  <span class="sound__icon" aria-hidden="true">
+    <span class="sound__eq"><i></i><i></i><i></i><i></i></span>
+    <svg viewBox="0 0 24 24" class="sound__play"><path d="M8 5v14l11-7z"/></svg>
+  </span>
+  <span class="sound__text"><b>Живой звук</b><small>Avenue Band — live</small></span>
+</button>
+<audio id="liveAudio" src="assets/audio/live.m4a" preload="none" loop></audio>
+
 <!-- Модалка: заявка -->
 <div class="modal" id="booking" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
   <div class="modal__backdrop" data-close></div>
