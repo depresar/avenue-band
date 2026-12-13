@@ -620,3 +620,7 @@ body.is-ready .hero__title .line>span{transform:none}
   .hero__img{object-fit:cover;object-position:50% 50%}
   .hero__shade{background:linear-gradient(0deg,var(--bg) 0%,rgba(12,10,13,0) 22%)}
 }
+/* Десктоп: бейдж «Бронь» — в левом верхнем углу обложки, на пустом тёмном фоне */
+@media (min-width:768px){
+  .badge{top:clamp(96px,13vh,130px);bottom:auto;left:max(var(--gutter),calc((100vw - var(--container)) / 2));width:120px;height:120px}
+}
