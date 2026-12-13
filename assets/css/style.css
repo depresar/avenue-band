@@ -128,7 +128,7 @@ body:not(.is-loading) .preloader{opacity:0;visibility:hidden}
 .burger.is-open span:last-child{top:21px;transform:rotate(-45deg)}
 
 /* ============ Hero ============ */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:visible}
 .hero__media{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .hero__img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.15);transition:transform 2.4s var(--ease)}
 body.is-ready .hero__img{transform:scale(1.02)}
@@ -162,7 +162,8 @@ body.is-ready .hero__title .line>span{transform:none}
   .hero__media{right:24%;-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}
   .hero__shade{background:linear-gradient(0deg,var(--bg) 0%,rgba(12,10,13,0) 35%),linear-gradient(180deg,rgba(12,10,13,.7) 0%,rgba(12,10,13,0) 22%)}
   .hero__img{object-position:50% 30%}
-  .badge{bottom:44px}
+  .badge{bottom:-46px;width:120px;height:120px;z-index:5}
+  .badge__core{width:70px;height:70px;font-size:12px}
   .hero__content{padding-top:clamp(240px,30vh,300px);padding-bottom:110px}
 }
 
@@ -561,3 +562,48 @@ body.is-ready .hero__title .line>span{transform:none}
 }
 /* Фото «3 формата» — без обрезанных голов */
 .stat:nth-child(2) img{object-position:50% 6%}
+
+/* ============ Десктоп: каждый блок помещается в экран ============ */
+@media (min-width:901px){
+  .section{padding:clamp(64px,8vh,110px) 0}
+  .section--tight{padding:clamp(48px,6vh,80px) 0}
+  .title{font-size:clamp(30px,min(4.4vw,7.4vh),60px)}
+  .title--sm{font-size:clamp(24px,min(3.2vw,5.6vh),42px)}
+  .subtitle{margin-top:12px;font-size:16px}
+  .formats__grid,.band__frame,.reviews__grid,.coverflow{margin-top:clamp(28px,4.5vh,48px)}
+
+  /* форматы */
+  .fcard{padding:12px 12px 18px}
+  .fcard__media{aspect-ratio:auto;height:clamp(190px,30vh,290px)}
+  .fcard__title{margin-top:16px;font-size:clamp(17px,1.5vw,21px)}
+  .fcard__lead{margin-top:6px}
+  .fcard__text{margin-top:10px;font-size:14.5px;line-height:1.5}
+  .fcard__inc{margin:10px 8px 16px;padding-top:10px;font-size:13.5px;line-height:1.5}
+  .fcard .btn{--h:48px}
+
+  /* видео */
+  .reels__track{padding-top:26px}
+  .reel{flex-basis:min(21vw,270px,calc((100svh - 250px) * 9 / 16))}
+
+  /* наши образы */
+  .coverflow__stage{height:clamp(340px,min(42vw,100svh - 300px),560px)}
+  .coverflow__ctrl{margin-top:24px}
+
+  /* галерея */
+  .gallery{margin-top:clamp(48px,8vh,90px)}
+  .gallery__main{aspect-ratio:auto;height:clamp(340px,min(52vw,100svh - 210px),680px)}
+  .gallery__thumbs button{flex-basis:clamp(84px,8vw,112px)}
+
+  /* о группе */
+  .member__photo{flex-basis:clamp(100px,9vw,130px)}
+
+  /* отзывы, CTA */
+  .review{padding:24px 22px}
+  .cta{padding:clamp(28px,5vh,52px) clamp(28px,4vw,56px)}
+  .cta__title{font-size:clamp(22px,min(3vw,5.4vh),40px)}
+  .footer__cols{padding:clamp(40px,7vh,70px) 0 10px}
+}
+@media (min-width:901px) and (max-height:760px){
+  .fcard__media{height:clamp(170px,25vh,290px)}
+  .fcard__text{margin-top:8px}
+}
