@@ -624,3 +624,23 @@ body.is-ready .hero__title .line>span{transform:none}
 @media (min-width:768px){
   .badge{top:clamp(96px,13vh,130px);bottom:auto;left:max(var(--gutter),calc((100vw - var(--container)) / 2));width:120px;height:120px}
 }
+/* Все заголовки секций — одного размера, как «Нам доверяют» */
+.title{font-size:clamp(26px,3.8vw,48px)}
+@media (max-width:767px){ .title{font-size:clamp(26px,7vw,34px)} }
+@media (min-width:901px){ .title{font-size:clamp(24px,min(3.2vw,5.6vh),42px)} }
+
+/* CTA: фото группы целиком (лица не режутся), текст справа на пустом фоне со стульями */
+.cta__bg{transform-origin:25% 0}
+.cta:hover .cta__bg{transform:scale(1.03)}
+@media (min-width:768px){
+  .cta{aspect-ratio:2000/917;flex-direction:column;align-items:flex-start;justify-content:center;gap:22px;padding:clamp(24px,3vw,48px) clamp(24px,3.4vw,52px) clamp(24px,3vw,48px) 54%}
+  .cta__bg{object-position:0 0}
+  .cta::before{background:linear-gradient(90deg,rgba(12,10,13,0) 38%,rgba(12,10,13,.78) 56%,rgba(12,10,13,.9) 100%),linear-gradient(0deg,rgba(120,0,6,.35),rgba(120,0,6,0) 60%)}
+  .cta__title{font-size:clamp(20px,min(2.6vw,5vh),36px)}
+  .cta__body p{margin-top:12px;font-size:clamp(13px,1.2vw,16px)}
+}
+@media (max-width:767px){
+  .cta{padding-top:calc((100vw - 2 * var(--gutter)) * .72)}
+  .cta__bg{height:auto;bottom:auto;aspect-ratio:1100/917;object-position:0 0}
+  .cta::before{background:linear-gradient(180deg,rgba(12,10,13,0) 30%,rgba(12,10,13,.92) 60%,#0c0a0d 100%)}
+}
