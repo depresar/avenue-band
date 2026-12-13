@@ -56,9 +56,9 @@ p{margin:0}
 @keyframes grain{0%,100%{background-position:0 0}20%{background-position:-40px 30px}40%{background-position:30px -50px}60%{background-position:-25px -15px}80%{background-position:45px 40px}}
 
 /* красные «пятна» света */
-.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,20,20,.32),transparent 65%);filter:blur(30px);pointer-events:none;z-index:0;animation:float 14s ease-in-out infinite}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,20,20,.32),transparent 65%);filter:blur(30px);pointer-events:none;z-index:0;animation:glowPulse 5s ease-in-out infinite;will-change:transform,opacity}
 .glow--l{left:-260px;top:8%}
-.glow--r{right:-260px;bottom:6%;animation-delay:-7s}
+.glow--r{right:-260px;bottom:6%;animation-delay:-2.5s}
 @keyframes float{50%{transform:translate(60px,-40px) scale(1.12)}}
 
 /* ============ Типографика ============ */
@@ -553,3 +553,11 @@ body.is-ready .hero__title .line>span{transform:none}
   .badge__core{width:40px;height:40px;font-size:8px}
   .badge__ring text{font-size:12.5px}
 }
+
+/* Красные пятна: пульсируют и плавают; сдвиг при скролле задаётся из JS через translate */
+@keyframes glowPulse{
+  0%,100%{transform:translate(0,0) scale(.9);opacity:.55}
+  50%{transform:translate(50px,-30px) scale(1.25);opacity:1}
+}
+/* Фото «3 формата» — без обрезанных голов */
+.stat:nth-child(2) img{object-position:50% 6%}

@@ -94,6 +94,25 @@
     addEventListener('scroll', () => { sy = innerWidth > 767 ? Math.min(scrollY, innerHeight) : 0; req(); }, { passive: true });
   }
 
+  /* ---------- Красные пятна двигаются при скролле ---------- */
+  const glows = $$('.glow');
+  if (!reduce && glows.length) {
+    let graf;
+    const moveGlows = () => {
+      graf = null;
+      const vh = innerHeight;
+      glows.forEach((g, i) => {
+        const sec = g.parentElement.getBoundingClientRect();
+        if (sec.bottom < -200 || sec.top > vh + 200) return;
+        const raw = (sec.top + sec.height / 2 - vh / 2) * (i % 2 ? 0.22 : -0.18);
+        const k = Math.max(-140, Math.min(140, raw));
+        g.style.translate = (k * 0.25).toFixed(1) + 'px ' + k.toFixed(1) + 'px';
+      });
+    };
+    addEventListener('scroll', () => { if (!graf) graf = requestAnimationFrame(moveGlows); }, { passive: true });
+    moveGlows();
+  }
+
   /* ---------- 3D-наклон карточек форматов ---------- */
   if (canHover && !reduce) {
     $$('[data-tilt]').forEach(card => {
