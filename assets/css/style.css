@@ -612,3 +612,11 @@ body.is-ready .hero__title .line>span{transform:none}
   .hero__cta{flex-direction:column;align-items:stretch;width:min(100%,330px);gap:12px;margin-top:26px}
   .hero__cta .btn{width:100%}
 }
+/* Десктоп: кадр сдвинут влево — крайний левый участник виден целиком */
+@media (min-width:1024px){
+  .hero__media{top:auto;bottom:0;left:0;right:auto;width:clamp(58%,(100svh - 60px) * 1.43,70%);height:auto;aspect-ratio:2400/1340;
+    -webkit-mask:linear-gradient(90deg,#000 72%,transparent),linear-gradient(180deg,transparent 0,#000 30%);-webkit-mask-composite:source-in;
+    mask:linear-gradient(90deg,#000 72%,transparent),linear-gradient(180deg,transparent 0,#000 30%);mask-composite:intersect}
+  .hero__img{object-fit:cover;object-position:50% 50%}
+  .hero__shade{background:linear-gradient(0deg,var(--bg) 0%,rgba(12,10,13,0) 22%)}
+}
