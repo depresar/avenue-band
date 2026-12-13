@@ -607,3 +607,8 @@ body.is-ready .hero__title .line>span{transform:none}
   .fcard__media{height:clamp(170px,25vh,290px)}
   .fcard__text{margin-top:8px}
 }
+/* Десктоп: кнопки обложки столбиком справа, чтобы не заходили на лица */
+@media (min-width:1024px){
+  .hero__cta{flex-direction:column;align-items:stretch;width:min(100%,330px);gap:12px;margin-top:26px}
+  .hero__cta .btn{width:100%}
+}
