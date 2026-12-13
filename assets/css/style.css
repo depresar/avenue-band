@@ -143,15 +143,15 @@ body.is-ready .hero__img{transform:scale(1.02)}
 .hero__title .line>span{display:inline-block;transform:translateY(105%);transition:transform 1.2s var(--ease)}
 .hero__title .line--accent>span{color:var(--red);transition-delay:.12s;text-shadow:0 0 60px rgba(255,20,20,.45)}
 body.is-ready .hero__title .line>span{transform:none}
-.hero__tags{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.hero__tags li{font:700 clamp(12px,1.2vw,15px)/1.35 var(--head);text-transform:uppercase;max-width:420px;padding:10px 16px;border-radius:12px;background:rgba(12,10,13,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line)}
+.hero__tags{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.hero__tags li{font:700 clamp(12px,1.25vw,16px)/1.4 var(--head);text-transform:uppercase;letter-spacing:.02em;max-width:440px;color:rgba(255,255,255,.92);text-shadow:0 2px 16px rgba(0,0,0,.6)}
 .hero__cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;justify-content:flex-end}
 
-.badge{position:absolute;left:clamp(16px,6vw,90px);bottom:clamp(90px,14vh,140px);width:132px;height:132px;display:grid;place-items:center;z-index:2;transition:transform .5s var(--ease)}
+.badge{position:absolute;left:clamp(16px,6vw,90px);bottom:clamp(90px,14vh,140px);width:132px;height:132px;display:grid;place-items:center;z-index:2;border-radius:50%;background:rgba(12,10,13,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 18px 40px -12px rgba(0,0,0,.8);transition:transform .5s var(--ease)}
 .badge:hover{transform:scale(1.08) rotate(-6deg)}
-.badge__ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 14s linear infinite}
+.badge__ring{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);animation:spin 14s linear infinite}
 .badge__ring text{font:700 10.5px var(--head);letter-spacing:.18em;text-transform:uppercase;fill:#fff}
-.badge__core{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:var(--red);font:900 13px var(--head);text-transform:uppercase;transform:rotate(-12deg);box-shadow:0 0 40px rgba(255,20,20,.6)}
+.badge__core{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:var(--red);font:900 13px var(--head);text-transform:uppercase;transform:rotate(-12deg);box-shadow:0 0 0 3px #fff,0 0 30px rgba(255,20,20,.55)}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 .hero__scroll{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.5);border-radius:14px}
@@ -441,7 +441,6 @@ body.is-ready .hero__title .line>span{transform:none}
   .title--sm{font-size:clamp(26px,7vw,34px)}
 }
 @media (max-width:480px){
-  .stat{aspect-ratio:1/1.05}
   .member__photo{flex-basis:96px}
   .field-row{grid-template-columns:1fr}
   .coverflow__stage{height:420px}
@@ -472,3 +471,20 @@ body.is-ready .hero__title .line>span{transform:none}
   .member:hover .member__photo img{transform:none}
 }
 @media (max-width:480px){ .member{padding:12px 0} }
+
+/* Цифры на телефоне: одна плитка в ряд, порядок и выравнивание как на Тильде */
+@media (max-width:767px){
+  .stats{grid-template-columns:1fr;margin-top:18px}
+  .stat{aspect-ratio:auto;height:clamp(200px,52vw,280px)}
+  .stat:nth-child(1){order:1}
+  .stat:nth-child(3){order:2}
+  .stat:nth-child(2){order:3}
+  .stat:nth-child(4){order:4}
+  .stat:nth-child(3) .stat__body,.stat:nth-child(4) .stat__body{left:16px;right:clamp(18px,5vw,28px);text-align:right}
+  .stat__body{left:clamp(18px,5vw,28px);bottom:clamp(20px,5vw,30px)}
+  .stat b{font-size:clamp(52px,15vw,68px)}
+  .stat span{font-size:13px;margin-top:6px}
+  .stat img{filter:grayscale(.2) brightness(.62)}
+  .stat::after{background:linear-gradient(0deg,rgba(12,10,13,.75) 0%,rgba(12,10,13,.05) 75%)}
+  .stat::before{display:none}
+}
