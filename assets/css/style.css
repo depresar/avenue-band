@@ -663,3 +663,8 @@ body.is-ready .hero__title .line>span{transform:none}
 .clients__track{animation-duration:95s}
 .clients__track img{height:clamp(64px,8.4vw,108px);padding-right:90px}
 @media (max-width:767px){ .clients__track img{height:clamp(56px,15vw,72px);padding-right:60px} .clients__track{animation-duration:80s} }
+/* Мобилка: бегущая строка ровно посередине между кнопкой и блоком цифр, чуть толще */
+@media (max-width:767px){
+  .ticker{margin:-50px 0 44px;padding:18px 0}
+  .ticker__track{font-size:18px}
+}
