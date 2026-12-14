@@ -286,8 +286,10 @@
       f.classList.toggle('is-error', bad);
       if (bad) ok = false;
     });
+    const agreeBox = form.agree.closest('.check');
+    agreeBox.classList.toggle('is-error', !form.agree.checked);
     if (!form.agree.checked) ok = false;
-    if (!ok) { const f = $('.field.is-error input', form); f && f.focus(); return; }
+    if (!ok) { const f = $('.field.is-error input', form); if (f) f.focus(); else agreeBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     const d = form.date.value ? form.date.value.split('-').reverse().join('.') : '';
     const data = { name: form.name.value.trim(), phone: form.phone.value, date: d, city: form.city.value.trim(), event: form.event.value.trim(), format: form.format.value, consent: form.agree.checked, website: form.website.value };
     const text = `Заявка с сайта Avenue Band\nИмя: ${data.name}\nТелефон: ${data.phone}\nДата: ${d}\nГород: ${data.city}\nМероприятие: ${data.event}\nФормат: ${data.format}`;
@@ -320,6 +322,7 @@
     if (form.hidden) { form.hidden = false; $('#bookingThanks').hidden = true; $('#booking .modal__box').classList.remove('is-thanks'); }
   }, 450)));
   $$('.field input', form).forEach(i => i.addEventListener('input', () => i.closest('.field').classList.remove('is-error')));
+  form.agree.addEventListener('change', () => form.agree.closest('.check').classList.remove('is-error'));
   const dateIn = $('#f-date');
   syncDate = () => dateIn.closest('.field').classList.toggle('has-value', !!dateIn.value);
   ['input', 'change', 'blur'].forEach(ev => dateIn.addEventListener(ev, syncDate));
