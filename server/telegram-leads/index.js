@@ -27,6 +27,25 @@ function corsHeaders(origin) {
     }
   };
 }
+/* Запрос к Telegram: принудительно IPv4 и свой таймаут (в облаке IPv6 к Telegram часто «висит») */
+const https = require('https');
+function tgSend(token, payload) {
+  const body = JSON.stringify(payload);
+  return new Promise((resolve, reject) => {
+    const req = https.request({
+      host: process.env.TELEGRAM_API_HOST || 'api.telegram.org', family: 4, method: 'POST',
+      path: '/bot' + token + '/sendMessage',
+      headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) },
+      timeout: 7000
+    }, (res) => {
+      let buf = ''; res.on('data', (c) => (buf += c));
+      res.on('end', () => { try { resolve(JSON.parse(buf)); } catch (e) { reject(new Error('bad_response ' + res.statusCode)); } });
+    });
+    req.on('timeout', () => req.destroy(new Error('timeout')));
+    req.on('error', reject);
+    req.end(body);
+  });
+}
 function reply(statusCode, headers, obj) { return { statusCode, headers, body: JSON.stringify(obj) }; }
 
 function formatMessage(d) {
@@ -82,21 +101,16 @@ module.exports.handler = async function (event) {
   if (!token || chats.length === 0) return reply(500, cors.headers, { ok: false, error: 'not_configured' });
 
   const text = formatMessage(data);
-  let sent = 0;
+  let sent = 0, lastErr = '';
   for (const chat of chats) {
     try {
-      const r = await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: chat, text, parse_mode: 'HTML', disable_web_page_preview: true })
-      });
-      const j = await r.json();
-      if (j.ok) sent++; else console.error('telegram error', chat, j.description);
+      const j = await tgSend(token, { chat_id: chat, text, parse_mode: 'HTML', disable_web_page_preview: true });
+      if (j.ok) sent++; else { lastErr = j.description || 'telegram'; console.error('telegram error', chat, lastErr); }
     } catch (e) {
-      console.error('send failed', chat, e && e.message);
+      lastErr = e && e.message; console.error('send failed', chat, lastErr);
     }
   }
-  return sent > 0 ? reply(200, cors.headers, { ok: true }) : reply(502, cors.headers, { ok: false, error: 'telegram' });
+  return sent > 0 ? reply(200, cors.headers, { ok: true }) : reply(502, cors.headers, { ok: false, error: 'telegram', detail: lastErr });
 };
 
 module.exports._formatMessage = formatMessage;
