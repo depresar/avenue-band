@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Админка — Avenue Band</title>
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+
+<!-- ===== Вход ===== -->
+<section class="login" id="login" hidden>
+  <form class="login__box" id="login-form">
+    <img src="../assets/img/logo.webp" alt="" width="64" height="64">
+    <h1>Avenue Band<br><em>управление сайтом</em></h1>
+    <p class="muted">Вставьте ключ доступа. Браузер запомнит его, и в следующий раз панель откроется сразу.</p>
+    <input type="password" id="token" placeholder="github_pat_…" autocomplete="current-password" required>
+    <button class="btn btn--accent" type="submit">Войти</button>
+    <p class="err" id="login-err" hidden></p>
+  </form>
+</section>
+
+<!-- ===== Приложение ===== -->
+<div class="app" id="app" hidden>
+  <header class="bar">
+    <a class="bar__logo" href="../" target="_blank" rel="noopener" title="Открыть сайт"><img src="../assets/img/logo.webp" alt="">Avenue Band</a>
+    <nav class="tabs" id="tabs">
+      <button class="tab is-active" data-tab="page">Страница</button>
+      <button class="tab" data-tab="members">Участники</button>
+      <button class="tab" data-tab="formats">Форматы</button>
+      <button class="tab" data-tab="reviews">Отзывы</button>
+      <button class="tab" data-tab="media">Фото и видео</button>
+      <button class="tab" data-tab="texts">Тексты</button>
+      <button class="tab" data-tab="settings">Контакты и настройки</button>
+    </nav>
+    <div class="bar__right">
+      <span class="status" id="status"></span>
+      <button class="btn btn--accent" id="publish" disabled>Опубликовать</button>
+      <button class="icon-btn" id="menu-btn" title="Ещё" aria-label="Ещё">⋯</button>
+      <div class="menu" id="menu" hidden>
+        <a href="../" target="_blank" rel="noopener">Открыть сайт</a>
+        <button id="discard">Отменить неопубликованные изменения</button>
+        <button id="logout">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Страница: сайт с правкой кликом -->
+  <main class="pane" data-pane="page">
+    <div class="pagebar">
+      <div class="seg" id="device">
+        <button class="is-active" data-device="desktop">Компьютер</button>
+        <button data-device="mobile">Телефон</button>
+      </div>
+      <p class="hint">Кликните на текст — и печатайте. Кликните на фото участника — чтобы заменить. На карточку формата, цифру, видео или фото галереи — откроется окно или нужная вкладка. Текст на кнопках правится во всплывающем окне.</p>
+    </div>
+    <div class="stage" id="stage"><iframe id="frame" title="Сайт"></iframe></div>
+  </main>
+
+  <!-- Участники -->
+  <main class="pane" data-pane="members" hidden>
+    <div class="pane__head"><h2>Участники группы</h2><button class="btn btn--dark" id="mb-add">+ Добавить участника</button></div>
+    <p class="hint">Порядок на сайте — перетаскивайте карточки. Клик по карточке — редактирование.</p>
+    <div class="grid" id="mb-grid"></div>
+  </main>
+
+  <!-- Форматы -->
+  <main class="pane" data-pane="formats" hidden>
+    <div class="pane__head"><h2>Форматы (составы)</h2><button class="btn btn--dark" id="f-add">+ Добавить формат</button></div>
+    <p class="hint">Названия форматов автоматически попадают в форму заявки и в подвал сайта. Порядок — перетаскиванием.</p>
+    <div class="grid grid--wide" id="f-grid"></div>
+  </main>
+
+  <!-- Отзывы -->
+  <main class="pane" data-pane="reviews" hidden>
+    <div class="pane__head"><h2>Отзывы</h2><button class="btn btn--dark" id="r-add">+ Добавить отзыв</button></div>
+    <p class="hint">Порядок — перетаскиванием. Клик — редактирование.</p>
+    <div class="rlist" id="r-list"></div>
+  </main>
+
+  <!-- Фото и видео -->
+  <main class="pane" data-pane="media" hidden>
+    <div class="pane__head"><h2>Фото и видео</h2></div>
+    <div class="form" id="media-form"></div>
+  </main>
+
+  <!-- Тексты -->
+  <main class="pane" data-pane="texts" hidden>
+    <div class="pane__head"><h2>Все тексты сайта</h2></div>
+    <p class="hint">Те же тексты, что правятся на странице, плюс скрытые — окно заявки, «Спасибо», cookie. Слово в *звёздочках* выделяется.</p>
+    <div class="form" id="t-form"></div>
+  </main>
+
+  <!-- Настройки -->
+  <main class="pane" data-pane="settings" hidden>
+    <div class="pane__head"><h2>Контакты и настройки</h2></div>
+    <div class="form" id="s-form"></div>
+  </main>
+</div>
+
+<!-- Окно редактирования -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__box" role="dialog" aria-modal="true">
+    <div class="modal__head"><h3 id="m-title"></h3><button class="icon-btn" id="m-close" aria-label="Закрыть">✕</button></div>
+    <div class="modal__body" id="m-body"></div>
+    <div class="modal__foot" id="m-foot"></div>
+  </div>
+</div>
+
+<div class="busy" id="busy" hidden><div class="busy__box"><span class="spin"></span><p id="busy-text">Публикуем…</p></div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="admin.js?v=1"></script>
+</body>
+</html>

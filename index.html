@@ -34,18 +34,18 @@
       <span>Avenue<br>Band</span>
     </a>
     <nav class="nav" id="nav" aria-label="Основное меню">
-      <a href="#about">О группе</a>
-      <a href="#format">Форматы</a>
-      <a href="#gallery">Галерея</a>
-      <a href="#reviews">Отзывы</a>
-      <a href="#contact">Контакты</a>
-      <a href="tel:+79053244422" class="nav__phone-mobile">+7 905 324-44-22</a>
+      <a href="#about" data-c="texts.nav_about">О группе</a>
+      <a href="#format" data-c="texts.nav_format">Форматы</a>
+      <a href="#gallery" data-c="texts.nav_gallery">Галерея</a>
+      <a href="#reviews" data-c="texts.nav_reviews">Отзывы</a>
+      <a href="#contact" data-c="texts.nav_contact">Контакты</a>
+      <a href="tel:+79053244422" class="nav__phone-mobile" data-phone>+7 905 324-44-22</a>
     </nav>
     <div class="header__actions">
       <a href="tel:+79053244422" class="header__phone">
-        <span class="header__phone-dot"></span>+7 905 324-44-22
+        <span class="header__phone-dot"></span><span data-phone>+7 905 324-44-22</span>
       </a>
-      <button class="btn btn--sm" data-open="booking">Забронировать</button>
+      <button class="btn btn--sm" data-open="booking"><span data-c="texts.header_btn">Забронировать</span></button>
       <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
@@ -66,11 +66,11 @@
     <button class="badge" data-open="booking" aria-label="Забронировать">
       <svg viewBox="0 0 120 120" class="badge__ring" aria-hidden="true">
         <defs><path id="circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-        <text><textPath href="#circle">Бронь • живой звук • бронь • живой звук •</textPath></text>
+        <text><textPath href="#circle" data-c="texts.badge_ring">Бронь • живой звук • бронь • живой звук •</textPath></text>
       </svg>
-      <span class="badge__core">Бронь</span>
+      <span class="badge__core" data-c="texts.badge_core">Бронь</span>
     </button>
-    <p class="hero__eyebrow reveal">Кавер-группа</p>
+    <p class="hero__eyebrow reveal" data-c="texts.hero_eyebrow">Кавер-группа</p>
     <h1 class="hero__title">
       <span class="line"><span>Avenue</span></span>
       <span class="line line--accent"><span>Band</span></span>
@@ -80,8 +80,8 @@
       <li>Музыкальное сопровождение мероприятий любого характера</li>
     </ul>
     <div class="hero__cta reveal">
-      <button class="btn" data-open="booking">Забронировать дату</button>
-      <a href="#format" class="btn btn--ghost">Смотреть форматы</a>
+      <button class="btn" data-open="booking"><span data-c="texts.hero_btn">Забронировать дату</span></button>
+      <a href="#format" class="btn btn--ghost"><span data-c="texts.hero_btn2">Смотреть форматы</span></a>
     </div>
   </div>
 </section>
@@ -118,8 +118,8 @@
 <section class="formats section" id="format">
   <div class="glow glow--l"></div><div class="glow glow--r"></div>
   <div class="container">
-    <h2 class="title reveal" data-split>Форматы</h2>
-    <p class="subtitle reveal">Подберём состав под ваш зал, бюджет и настроение вечера</p>
+    <h2 class="title reveal" data-split data-c="texts.formats_title">Форматы</h2>
+    <p class="subtitle reveal" data-c="texts.formats_sub">Подберём состав под ваш зал, бюджет и настроение вечера</p>
     <div class="formats__grid">
       <article class="fcard reveal" data-tilt>
         <button class="fcard__media" data-video="assets/video/456240162.mp4" data-poster="assets/img/format-big.webp" aria-label="Смотреть видео: большой состав">
@@ -161,7 +161,7 @@
 <!-- Видео -->
 <section class="reels section section--tight" id="video">
   <div class="container reels__head">
-    <h2 class="title title--sm reveal" data-split>Живьём</h2>
+    <h2 class="title title--sm reveal" data-split data-c="texts.video_title">Живьём</h2>
     <div class="reels__nav">
       <button class="arrow" data-scroll="-1" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="arrow" data-scroll="1" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -180,8 +180,8 @@
 <!-- Наши образы + галерея -->
 <section class="looks section" id="gallery">
   <div class="container">
-    <h2 class="title reveal" data-split>Наши образы</h2>
-    <p class="subtitle reveal">Подстроимся под стиль и дресс-код вашего события</p>
+    <h2 class="title reveal" data-split data-c="texts.looks_title">Наши образы</h2>
+    <p class="subtitle reveal" data-c="texts.looks_sub">Подстроимся под стиль и дресс-код вашего события</p>
   </div>
   <div class="coverflow reveal" id="coverflow">
     <div class="coverflow__stage">
@@ -217,8 +217,8 @@
 <section class="band section" id="about">
   <div class="glow glow--l"></div>
   <div class="container">
-    <h2 class="title reveal" data-split>О группе</h2>
-    <p class="subtitle reveal">Восемь характеров, одна энергия на сцене</p>
+    <h2 class="title reveal" data-split data-c="texts.about_title">О группе</h2>
+    <p class="subtitle reveal" data-c="texts.about_sub">Восемь характеров, одна энергия на сцене</p>
     <div class="band__frame">
     <img src="assets/img/brush-1.svg" alt="" class="band__brush band__brush--1" aria-hidden="true">
     <img src="assets/img/brush-2.svg" alt="" class="band__brush band__brush--2" aria-hidden="true">
@@ -299,7 +299,7 @@
 
 <!-- Нам доверяют -->
 <section class="clients section section--tight">
-  <div class="container"><h2 class="title title--sm reveal" data-split>Нам доверяют</h2></div>
+  <div class="container"><h2 class="title title--sm reveal" data-split data-c="texts.clients_title">Нам доверяют</h2></div>
   <div class="clients__marquee reveal" aria-label="Сбер, Мария, Альфа-Банк, Роснефть, МТС, Газпром нефть, Совкомбанк и другие">
     <div class="clients__track">
       <img src="assets/img/clients.svg" alt="" loading="lazy">
@@ -313,8 +313,8 @@
   <div class="glow glow--r"></div>
   <div class="container">
     <div class="reviews__head">
-      <h2 class="title reveal" data-split>Отзывы</h2>
-      <p class="subtitle reveal">Реальные истории и искренние слова тех, кто работал с нами</p>
+      <h2 class="title reveal" data-split data-c="texts.reviews_title">Отзывы</h2>
+      <p class="subtitle reveal" data-c="texts.reviews_sub">Реальные истории и искренние слова тех, кто работал с нами</p>
     </div>
     <div class="reviews__grid reveal">
       <article class="review">
@@ -349,32 +349,32 @@
     <div class="cta reveal">
       <img src="assets/img/form-bg.webp" alt="" class="cta__bg" loading="lazy">
       <div class="cta__body">
-        <h2 class="cta__title">Сделаем ваш праздник громким</h2>
-        <p>Оставьте заявку — свяжемся, уточним детали и подберём формат под ваше событие.</p>
+        <h2 class="cta__title" data-c="texts.cta_title">Сделаем ваш праздник громким</h2>
+        <p data-c="texts.cta_text">Оставьте заявку — свяжемся, уточним детали и подберём формат под ваше событие.</p>
       </div>
-      <button class="btn btn--lg" data-open="booking">Оставить заявку</button>
+      <button class="btn btn--lg" data-open="booking"><span data-c="texts.cta_btn">Оставить заявку</span></button>
     </div>
 
     <div class="footer__cols">
       <div class="footer__col">
-        <h4>Навигация</h4>
-        <a href="#about">О группе</a>
-        <a href="#format">Форматы</a>
-        <a href="#gallery">Галерея</a>
-        <a href="#reviews">Отзывы</a>
+        <h4 data-c="texts.footer_nav">Навигация</h4>
+        <a href="#about" data-c="texts.nav_about">О группе</a>
+        <a href="#format" data-c="texts.nav_format">Форматы</a>
+        <a href="#gallery" data-c="texts.nav_gallery">Галерея</a>
+        <a href="#reviews" data-c="texts.nav_reviews">Отзывы</a>
       </div>
-      <div class="footer__col">
-        <h4>Форматы</h4>
+      <div class="footer__col" data-formats-footer>
+        <h4 data-c="texts.footer_formats">Форматы</h4>
         <a href="#format">Большой состав</a>
         <a href="#format">Квартет</a>
         <a href="#format">Трио</a>
       </div>
       <div class="footer__col footer__col--contacts">
-        <h4>Контакты</h4>
-        <a href="tel:+79053244422" class="footer__phone">+7 905 324-44-22</a>
+        <h4 data-c="texts.footer_contacts">Контакты</h4>
+        <a href="tel:+79053244422" class="footer__phone" data-phone>+7 905 324-44-22</a>
         <div class="socials">
-          <a href="https://t.me/avenue_band64" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.8-1.4-1.5zM9.6 14.4l-.4 4.1-1.4-4.6 10.4-6.6-8.6 7.1z"/></svg></a>
-          <a href="https://vk.ru/avenue_band" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24"><path d="M12.8 17.5c-5.5 0-8.6-3.8-8.8-10h2.8c.1 4.6 2.1 6.5 3.7 6.9V7.5h2.6v3.9c1.6-.2 3.3-2 3.8-3.9h2.6c-.4 2.4-2.2 4.2-3.4 4.9 1.3.6 3.3 2.1 4.1 5.1h-2.9c-.6-1.9-2.2-3.4-4.2-3.6v3.6h-.3z"/></svg></a>
+          <a href="https://t.me/avenue_band64" data-tg target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.8-1.4-1.5zM9.6 14.4l-.4 4.1-1.4-4.6 10.4-6.6-8.6 7.1z"/></svg></a>
+          <a href="https://vk.ru/avenue_band" data-vk target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24"><path d="M12.8 17.5c-5.5 0-8.6-3.8-8.8-10h2.8c.1 4.6 2.1 6.5 3.7 6.9V7.5h2.6v3.9c1.6-.2 3.3-2 3.8-3.9h2.6c-.4 2.4-2.2 4.2-3.4 4.9 1.3.6 3.3 2.1 4.1 5.1h-2.9c-.6-1.9-2.2-3.4-4.2-3.6v3.6h-.3z"/></svg></a>
           <a href="tel:+79053244422" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
         </div>
       </div>
@@ -387,9 +387,9 @@
   </div>
 
   <div class="container footer__bottom">
-    <span>© Все права защищены, 2026</span>
-    <a href="policy.html">Политика обработки персональных данных</a>
-    <a href="consent.html">Согласие на обработку данных</a>
+    <span data-c="texts.copyright">© Все права защищены, 2026</span>
+    <a href="policy.html" data-c="texts.policy_link">Политика обработки персональных данных</a>
+    <a href="consent.html" data-c="texts.consent_link">Согласие на обработку данных</a>
   </div>
 </footer>
 
@@ -400,8 +400,8 @@
     <svg viewBox="0 0 24 24" class="fab__ico-close"><path d="M6 6l12 12M18 6 6 18"/></svg>
   </button>
   <div class="fab__list">
-    <a href="https://t.me/avenue_band64" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.8-1.4-1.5zM9.6 14.4l-.4 4.1-1.4-4.6 10.4-6.6-8.6 7.1z"/></svg></a>
-    <a href="https://vk.ru/avenue_band" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24"><path d="M12.8 17.5c-5.5 0-8.6-3.8-8.8-10h2.8c.1 4.6 2.1 6.5 3.7 6.9V7.5h2.6v3.9c1.6-.2 3.3-2 3.8-3.9h2.6c-.4 2.4-2.2 4.2-3.4 4.9 1.3.6 3.3 2.1 4.1 5.1h-2.9c-.6-1.9-2.2-3.4-4.2-3.6v3.6h-.3z"/></svg></a>
+    <a href="https://t.me/avenue_band64" data-tg target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.8-1.4-1.5zM9.6 14.4l-.4 4.1-1.4-4.6 10.4-6.6-8.6 7.1z"/></svg></a>
+    <a href="https://vk.ru/avenue_band" data-vk target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24"><path d="M12.8 17.5c-5.5 0-8.6-3.8-8.8-10h2.8c.1 4.6 2.1 6.5 3.7 6.9V7.5h2.6v3.9c1.6-.2 3.3-2 3.8-3.9h2.6c-.4 2.4-2.2 4.2-3.4 4.9 1.3.6 3.3 2.1 4.1 5.1h-2.9c-.6-1.9-2.2-3.4-4.2-3.6v3.6h-.3z"/></svg></a>
     <a href="tel:+79053244422" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
   </div>
 </div>
@@ -412,7 +412,7 @@
     <span class="sound__eq"><i></i><i></i><i></i><i></i></span>
     <svg viewBox="0 0 24 24" class="sound__play"><path d="M8 5v14l11-7z"/></svg>
   </span>
-  <span class="sound__text"><b>Живой звук</b><small>Avenue Band — live</small></span>
+  <span class="sound__text"><b data-c="texts.sound_title">Живой звук</b><small>Avenue Band — live</small></span>
 </button>
 <audio id="liveAudio" src="assets/audio/live.m4a" preload="none" loop></audio>
 
@@ -425,16 +425,16 @@
       <img src="assets/img/look-1.webp" alt="" loading="lazy">
     </div>
     <form class="booking__form" id="bookingForm" novalidate>
-      <h3 id="bookingTitle">Забронировать дату</h3>
-      <p class="booking__hint">Заполните форму — мы перезвоним и ответим на все вопросы.</p>
-      <div class="field"><input type="text" name="name" id="f-name" placeholder=" " required autocomplete="name"><label for="f-name">Ваше имя</label></div>
-      <div class="field"><input type="tel" name="phone" id="f-phone" placeholder=" " required autocomplete="tel" inputmode="tel"><label for="f-phone">Телефон</label></div>
+      <h3 id="bookingTitle" data-c="texts.form_title">Забронировать дату</h3>
+      <p class="booking__hint" data-c="texts.form_hint">Заполните форму — мы перезвоним и ответим на все вопросы.</p>
+      <div class="field"><input type="text" name="name" id="f-name" placeholder=" " required autocomplete="name"><label for="f-name" data-c="texts.form_name">Ваше имя</label></div>
+      <div class="field"><input type="tel" name="phone" id="f-phone" placeholder=" " required autocomplete="tel" inputmode="tel"><label for="f-phone" data-c="texts.form_phone">Телефон</label></div>
       <div class="field-row">
-        <div class="field field--date"><input type="date" name="date" id="f-date" required><label for="f-date">Дата</label></div>
-        <div class="field"><input type="text" name="city" id="f-city" placeholder=" " required><label for="f-city">Город</label></div>
+        <div class="field field--date"><input type="date" name="date" id="f-date" required><label for="f-date" data-c="texts.form_date">Дата</label></div>
+        <div class="field"><input type="text" name="city" id="f-city" placeholder=" " required><label for="f-city" data-c="texts.form_city">Город</label></div>
       </div>
-      <div class="field"><input type="text" name="event" id="f-event" placeholder=" " required><label for="f-event">Тип мероприятия</label></div>
-      <p class="booking__label" id="fmtLabel">Формат</p>
+      <div class="field"><input type="text" name="event" id="f-event" placeholder=" " required><label for="f-event" data-c="texts.form_event">Тип мероприятия</label></div>
+      <p class="booking__label" id="fmtLabel" data-c="texts.form_format">Формат</p>
       <div class="chips" role="radiogroup" aria-labelledby="fmtLabel">
         <label><input type="radio" name="format" value="Большой состав" checked><span>Большой состав</span></label>
         <label><input type="radio" name="format" value="Квартет"><span>Квартет</span></label>
@@ -442,9 +442,9 @@
       </div>
       <label class="check"><input type="checkbox" name="agree" required><span>Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и ознакомлен(-а) с <a href="policy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a></span></label>
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" class="btn btn--block btn--lg">Отправить заявку</button>
+      <button type="submit" class="btn btn--block btn--lg" data-c="texts.form_submit">Отправить заявку</button>
       <div class="booking__done" hidden>
-        <p><b>Не получилось отправить заявку.</b> Проверьте интернет и попробуйте ещё раз — или свяжитесь с нами напрямую:</p>
+        <p data-c="texts.form_fail" data-rich="b"><b>Не получилось отправить заявку.</b> Проверьте интернет и попробуйте ещё раз — или свяжитесь с нами напрямую:</p>
         <div class="booking__links">
           <a class="btn btn--ghost" id="sendWa" target="_blank" rel="noopener">WhatsApp</a>
           <a class="btn btn--ghost" href="tel:+79053244422">Позвонить</a>
@@ -453,13 +453,13 @@
     </form>
     <div class="thanks" id="bookingThanks" hidden>
       <div class="thanks__icon"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h3>Спасибо<span id="thanksName"></span>!</h3>
-      <p class="thanks__lead">Заявка принята. Мы свяжемся с вами в ближайшее время, чтобы обсудить детали и подобрать программу под ваш праздник.</p>
+      <h3><span data-c="texts.thanks_title">Спасибо</span><span id="thanksName"></span>!</h3>
+      <p class="thanks__lead" data-c="texts.thanks_lead">Заявка принята. Мы свяжемся с вами в ближайшее время, чтобы обсудить детали и подобрать программу под ваш праздник.</p>
       <blockquote class="thanks__note">
-        <p>«Для нас каждый концерт — это не просто работа, а праздник, который мы проживаем вместе с вами. Спасибо, что выбираете живую музыку. Сделаем так, чтобы ваши гости танцевали до последней песни!»</p>
-        <cite>— С любовью, команда <b>Avenue Band</b></cite>
+        <p data-c="texts.thanks_note">«Для нас каждый концерт — это не просто работа, а праздник, который мы проживаем вместе с вами. Спасибо, что выбираете живую музыку. Сделаем так, чтобы ваши гости танцевали до последней песни!»</p>
+        <cite data-c="texts.thanks_sign" data-rich="b">— С любовью, команда <b>Avenue Band</b></cite>
       </blockquote>
-      <button class="btn btn--lg" data-close>Отлично, жду звонка</button>
+      <button class="btn btn--lg" data-close><span data-c="texts.thanks_btn">Отлично, жду звонка</span></button>
     </div>
   </div>
 </div>
@@ -482,10 +482,10 @@
 
 <!-- Cookie -->
 <div class="cookie" id="cookie" hidden>
-  <p>Сайт использует cookie только для удобства работы — без рекламы и аналитики. <a href="policy.html">Подробнее</a></p>
-  <button class="btn btn--sm" id="cookieOk">Хорошо</button>
+  <p><span data-c="texts.cookie_text">Сайт использует cookie только для удобства работы — без рекламы и аналитики.</span> <a href="policy.html" data-c="texts.cookie_more">Подробнее</a></p>
+  <button class="btn btn--sm" id="cookieOk" data-c="texts.cookie_btn">Хорошо</button>
 </div>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/content.js?v=1" defer data-main="assets/js/main.js?v=1"></script>
 </body>
 </html>

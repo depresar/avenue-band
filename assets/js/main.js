@@ -4,6 +4,8 @@
   const body = document.body;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const D = window.__AB || {}, T = D.texts || {}, C = D.contacts || {};
+  const EDIT = document.documentElement.classList.contains('ab-edit'); // правка в админке
 
   /* ---------- Прелоадер ---------- */
   const ready = () => {
@@ -51,7 +53,7 @@
   sections.forEach(s => secObs.observe(s));
 
   /* ---------- Разбивка заголовков на буквы ---------- */
-  $$('[data-split]').forEach(el => {
+  if (!EDIT) $$('[data-split]').forEach(el => {
     const words = el.textContent.trim().split(/\s+/);
     let i = 0;
     el.innerHTML = words.map(w => '<span class="word">' + [...w].map(ch => `<span class="char" style="--i:${i++}">${ch}</span>`).join('') + '</span>').join(' ');
@@ -220,7 +222,7 @@
   }
 
   /* ---------- Галерея ---------- */
-  const galImgs = Array.from({ length: 11 }, (_, i) => `assets/img/gal-${i + 1}.webp`);
+  const galImgs = (D.gallery && D.gallery.length ? D.gallery.map(p => EDIT && window.parent.__abSrc ? window.parent.__abSrc(p) : p) : Array.from({ length: 11 }, (_, i) => `assets/img/gal-${i + 1}.webp`));
   const main = $('#galMain'), thumbs = $('#galThumbs'), count = $('#galCount');
   let gi = 0;
   galImgs.forEach((src, i) => {
@@ -248,6 +250,7 @@
   $('.gallery__main').addEventListener('touchstart', e => gx = e.touches[0].clientX, { passive: true });
   $('.gallery__main').addEventListener('touchend', e => { if (gx === null) return; const dx = e.changedTouches[0].clientX - gx; gx = null; if (Math.abs(dx) > 40) showGal(gi + (dx < 0 ? 1 : -1)); });
   thumbs.children[0].classList.add('is-active');
+  count.textContent = '01 / ' + String(galImgs.length).padStart(2, '0');
 
   /* ---------- Лайтбокс ---------- */
   function openLight(src) { $('#lightboxImg').src = src; openModal('lightbox'); }
@@ -262,7 +265,8 @@
 
   /* ---------- Форма заявки ---------- */
   // ссылка на Cloudflare Worker (server/cloudflare-worker), который пересылает заявку в Telegram-бота
-  const FORM_ENDPOINT = 'https://avenue-leads.faev98.workers.dev/';
+  const FORM_ENDPOINT = (D.settings && D.settings.formEndpoint) || 'https://avenue-leads.faev98.workers.dev/';
+  const SUBMIT = T.form_submit || 'Отправить заявку';
   let syncDate = null;
   const form = $('#bookingForm');
   const phone = $('#f-phone');
@@ -298,7 +302,7 @@
     const text = `Заявка с сайта Avenue Band\nИмя: ${data.name}\nТелефон: ${data.phone}\nДата: ${d}\nГород: ${data.city}\nМероприятие: ${data.event}\nФормат: ${data.format}`;
     const btn = $('button[type="submit"]', form);
     const fail = () => {
-      $('#sendWa').href = 'https://wa.me/79053244422?text=' + encodeURIComponent(text);
+      $('#sendWa').href = 'https://wa.me/' + (C.whatsapp || '79053244422') + '?text=' + encodeURIComponent(text);
       $('.booking__done', form).hidden = false;
       $('.booking__done', form).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       btn.disabled = false; btn.classList.remove('is-loading'); btn.textContent = 'Отправить ещё раз';
@@ -316,7 +320,7 @@
         form.hidden = true; $('#bookingThanks').hidden = false;
         $('#booking .modal__box').classList.add('is-thanks');
         form.reset(); syncDate && syncDate();
-        btn.disabled = false; btn.classList.remove('is-loading'); btn.textContent = 'Отправить заявку';
+        btn.disabled = false; btn.classList.remove('is-loading'); btn.textContent = SUBMIT;
       })
       .catch(() => { clearTimeout(t); fail(); });
   });
@@ -357,7 +361,7 @@
     sound.classList.toggle('is-playing', on);
     sound.setAttribute('aria-pressed', on);
     sound.setAttribute('aria-label', on ? 'Выключить живой звук' : 'Включить живой звук группы');
-    $('.sound__text small', sound).textContent = on ? 'Нажмите, чтобы выключить' : 'Avenue Band — live';
+    $('.sound__text small', sound).textContent = on ? 'Нажмите, чтобы выключить' : (T.sound_sub || 'Avenue Band — live');
   };
   const playLive = () => { audio.volume = 0; audio.play().then(() => { setPlaying(true); fadeTo(0.85); }).catch(() => setPlaying(false)); };
   const pauseLive = () => { setPlaying(false); fadeTo(0, () => audio.pause()); };
