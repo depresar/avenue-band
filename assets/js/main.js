@@ -258,6 +258,9 @@
   });
 
   /* ---------- Форма заявки ---------- */
+  // адрес Google Apps Script (bot/telegram-bot.gs), который пересылает заявку в Telegram-бота
+  const FORM_ENDPOINT = '';
+  let syncDate = null;
   const form = $('#bookingForm');
   const phone = $('#f-phone');
   phone.addEventListener('input', () => {
@@ -286,17 +289,39 @@
     if (!form.agree.checked) ok = false;
     if (!ok) { const f = $('.field.is-error input', form); f && f.focus(); return; }
     const d = form.date.value ? form.date.value.split('-').reverse().join('.') : '';
-    const text = `Заявка с сайта Avenue Band\nИмя: ${form.name.value}\nТелефон: ${form.phone.value}\nДата: ${d}\nГород: ${form.city.value}\nМероприятие: ${form.event.value}\nФормат: ${form.format.value}`;
-    $('#sendWa').href = 'https://wa.me/79053244422?text=' + encodeURIComponent(text);
-    $('#sendTg').href = 'https://t.me/+79053244422?text=' + encodeURIComponent(text);
-    $('#sendTg').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {}); };
-    navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {});
-    $('button[type="submit"]', form).hidden = true;
-    $('.booking__done', form).hidden = false;
+    const data = { name: form.name.value.trim(), phone: form.phone.value, date: d, city: form.city.value.trim(), event: form.event.value.trim(), format: form.format.value, website: form.website.value };
+    const text = `Заявка с сайта Avenue Band\nИмя: ${data.name}\nТелефон: ${data.phone}\nДата: ${d}\nГород: ${data.city}\nМероприятие: ${data.event}\nФормат: ${data.format}`;
+    const btn = $('button[type="submit"]', form);
+    const fail = () => {
+      $('#sendWa').href = 'https://wa.me/79053244422?text=' + encodeURIComponent(text);
+      $('.booking__done', form).hidden = false;
+      $('.booking__done', form).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      btn.disabled = false; btn.classList.remove('is-loading'); btn.textContent = 'Отправить ещё раз';
+    };
+    if (!FORM_ENDPOINT) { fail(); return; }
+    btn.disabled = true; btn.classList.add('is-loading'); btn.textContent = 'Отправляем…';
+    $('.booking__done', form).hidden = true;
+    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 20000);
+    fetch(FORM_ENDPOINT, { method: 'POST', body: JSON.stringify(data), signal: ctrl.signal })
+      .then(r => r.json())
+      .then(res => {
+        clearTimeout(t);
+        if (!res.ok) throw new Error(res.error || 'fail');
+        $('#thanksName').textContent = data.name ? ', ' + data.name.split(' ')[0] : '';
+        form.hidden = true; $('#bookingThanks').hidden = false;
+        $('#booking .modal__box').classList.add('is-thanks');
+        form.reset(); syncDate && syncDate();
+        btn.disabled = false; btn.classList.remove('is-loading'); btn.textContent = 'Отправить заявку';
+      })
+      .catch(() => { clearTimeout(t); fail(); });
   });
+  // при следующем открытии — снова форма
+  $$('#booking [data-close]').forEach(c => c.addEventListener('click', () => setTimeout(() => {
+    if (form.hidden) { form.hidden = false; $('#bookingThanks').hidden = true; $('#booking .modal__box').classList.remove('is-thanks'); }
+  }, 450)));
   $$('.field input', form).forEach(i => i.addEventListener('input', () => i.closest('.field').classList.remove('is-error')));
   const dateIn = $('#f-date');
-  const syncDate = () => dateIn.closest('.field').classList.toggle('has-value', !!dateIn.value);
+  syncDate = () => dateIn.closest('.field').classList.toggle('has-value', !!dateIn.value);
   ['input', 'change', 'blur'].forEach(ev => dateIn.addEventListener(ev, syncDate));
   syncDate();
 

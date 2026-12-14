@@ -440,17 +440,26 @@
         <label><input type="radio" name="format" value="Трио"><span>Трио</span></label>
       </div>
       <label class="check"><input type="checkbox" name="agree" checked required><span>Я даю согласие на обработку персональных данных в соответствии с <a href="https://авенюбэнд.рф/policy" target="_blank" rel="noopener">политикой конфиденциальности</a></span></label>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit" class="btn btn--block btn--lg">Отправить заявку</button>
       <div class="booking__done" hidden>
-        <p><b>Спасибо!</b> Заявка готова — выберите, куда её отправить:</p>
+        <p><b>Не получилось отправить заявку.</b> Проверьте интернет и попробуйте ещё раз — или свяжитесь с нами напрямую:</p>
         <div class="booking__links">
           <a class="btn btn--ghost" id="sendWa" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="btn btn--ghost" id="sendTg" href="https://t.me/+79053244422" target="_blank" rel="noopener">Telegram</a>
           <a class="btn btn--ghost" href="tel:+79053244422">Позвонить</a>
         </div>
-        <small>Текст заявки уже скопирован. Если в Telegram он не подставился сам — просто вставьте его в чат (долгое нажатие → «Вставить»).</small>
       </div>
     </form>
+    <div class="thanks" id="bookingThanks" hidden>
+      <div class="thanks__icon"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3>Спасибо<span id="thanksName"></span>!</h3>
+      <p class="thanks__lead">Заявка принята. Мы свяжемся с вами в ближайшее время, чтобы обсудить детали и подобрать программу под ваш праздник.</p>
+      <blockquote class="thanks__note">
+        <p>«Для нас каждый концерт — это не просто работа, а праздник, который мы проживаем вместе с вами. Спасибо, что выбираете живую музыку. Сделаем так, чтобы ваши гости танцевали до последней песни!»</p>
+        <cite>— С любовью, команда <b>Avenue Band</b></cite>
+      </blockquote>
+      <button class="btn btn--lg" data-close>Отлично, жду звонка</button>
+    </div>
   </div>
 </div>
 
