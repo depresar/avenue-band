@@ -288,6 +288,8 @@
     const d = form.date.value ? form.date.value.split('-').reverse().join('.') : '';
     const text = `Заявка с сайта Avenue Band\nИмя: ${form.name.value}\nТелефон: ${form.phone.value}\nДата: ${d}\nГород: ${form.city.value}\nМероприятие: ${form.event.value}\nФормат: ${form.format.value}`;
     $('#sendWa').href = 'https://wa.me/79053244422?text=' + encodeURIComponent(text);
+    $('#sendTg').href = 'https://t.me/+79053244422?text=' + encodeURIComponent(text);
+    $('#sendTg').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {}); };
     navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {});
     $('button[type="submit"]', form).hidden = true;
     $('.booking__done', form).hidden = false;
