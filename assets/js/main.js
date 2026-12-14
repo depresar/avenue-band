@@ -258,7 +258,7 @@
   });
 
   /* ---------- Форма заявки ---------- */
-  // адрес Google Apps Script (bot/telegram-bot.gs), который пересылает заявку в Telegram-бота
+  // ссылка на облачную функцию Yandex Cloud (server/telegram-leads), которая пересылает заявку в Telegram-бота
   const FORM_ENDPOINT = '';
   let syncDate = null;
   const form = $('#bookingForm');
@@ -289,7 +289,7 @@
     if (!form.agree.checked) ok = false;
     if (!ok) { const f = $('.field.is-error input', form); f && f.focus(); return; }
     const d = form.date.value ? form.date.value.split('-').reverse().join('.') : '';
-    const data = { name: form.name.value.trim(), phone: form.phone.value, date: d, city: form.city.value.trim(), event: form.event.value.trim(), format: form.format.value, website: form.website.value };
+    const data = { name: form.name.value.trim(), phone: form.phone.value, date: d, city: form.city.value.trim(), event: form.event.value.trim(), format: form.format.value, consent: form.agree.checked, website: form.website.value };
     const text = `Заявка с сайта Avenue Band\nИмя: ${data.name}\nТелефон: ${data.phone}\nДата: ${d}\nГород: ${data.city}\nМероприятие: ${data.event}\nФормат: ${data.format}`;
     const btn = $('button[type="submit"]', form);
     const fail = () => {
@@ -302,7 +302,7 @@
     btn.disabled = true; btn.classList.add('is-loading'); btn.textContent = 'Отправляем…';
     $('.booking__done', form).hidden = true;
     const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 20000);
-    fetch(FORM_ENDPOINT, { method: 'POST', body: JSON.stringify(data), signal: ctrl.signal })
+    fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: ctrl.signal })
       .then(r => r.json())
       .then(res => {
         clearTimeout(t);
