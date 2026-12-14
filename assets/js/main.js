@@ -258,7 +258,7 @@
   });
 
   /* ---------- Форма заявки ---------- */
-  // ссылка на облачную функцию Yandex Cloud (server/telegram-leads), которая пересылает заявку в Telegram-бота
+  // ссылка на Cloudflare Worker (server/cloudflare-worker), который пересылает заявку в Telegram-бота
   const FORM_ENDPOINT = '';
   let syncDate = null;
   const form = $('#bookingForm');
