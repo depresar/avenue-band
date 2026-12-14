@@ -697,3 +697,6 @@ body.is-ready .hero__title .line>span{transform:none}
 /* Свечение BAND — мягкое пятно, без обрезанных краёв */
 body.is-revealed .hero__title .line{overflow:visible}
 .hero__title .line--accent>span{text-shadow:0 0 40px rgba(255,20,20,.35),0 0 90px rgba(255,20,20,.3)}
+/* Низ подвала: запас под закреплённые кнопки «Живой звук» и сообщения */
+.footer__bottom{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+@media (max-width:767px){ .footer__bottom{flex-direction:column;align-items:flex-start;gap:10px;padding-bottom:calc(104px + env(safe-area-inset-bottom))} }
