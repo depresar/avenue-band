@@ -259,7 +259,7 @@
 
   /* ---------- Форма заявки ---------- */
   // ссылка на Cloudflare Worker (server/cloudflare-worker), который пересылает заявку в Telegram-бота
-  const FORM_ENDPOINT = '';
+  const FORM_ENDPOINT = 'https://avenue-leads.faev98.workers.dev/';
   let syncDate = null;
   const form = $('#bookingForm');
   const phone = $('#f-phone');
