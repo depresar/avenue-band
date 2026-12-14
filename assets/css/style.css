@@ -693,3 +693,7 @@ body.is-ready .hero__title .line>span{transform:none}
 .check a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .footer__bottom{flex-wrap:wrap;gap:8px 24px}
 .cookie p a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+
+/* Свечение BAND — мягкое пятно, без обрезанных краёв */
+body.is-revealed .hero__title .line{overflow:visible}
+.hero__title .line--accent>span{text-shadow:0 0 40px rgba(255,20,20,.35),0 0 90px rgba(255,20,20,.3)}

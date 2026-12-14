@@ -9,6 +9,8 @@
   const ready = () => {
     body.classList.remove('is-loading');
     requestAnimationFrame(() => body.classList.add('is-ready'));
+    // после анимации появления снимаем обрезку строк — чтобы свечение BAND было мягким пятном
+    setTimeout(() => body.classList.add('is-revealed'), 1700);
   };
   if (document.readyState === 'complete') setTimeout(ready, 300);
   else window.addEventListener('load', () => setTimeout(ready, 300));
