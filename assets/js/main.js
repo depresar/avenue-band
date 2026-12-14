@@ -35,6 +35,7 @@
     burger.classList.toggle('is-open', open);
     burger.setAttribute('aria-expanded', open);
     body.classList.toggle('is-locked', open);
+    body.classList.toggle('nav-open', open);
   };
   burger.addEventListener('click', () => toggleNav(!nav.classList.contains('is-open')));
   $$('a', nav).forEach(a => a.addEventListener('click', () => toggleNav(false)));

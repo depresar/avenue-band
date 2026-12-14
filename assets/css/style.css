@@ -700,3 +700,8 @@ body.is-revealed .hero__title .line{overflow:visible}
 /* Низ подвала: запас под закреплённые кнопки «Живой звук» и сообщения */
 .footer__bottom{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 @media (max-width:767px){ .footer__bottom{flex-direction:column;align-items:flex-start;gap:10px;padding-bottom:calc(104px + env(safe-area-inset-bottom))} }
+
+/* Меню на мобилке: у прокрученной шапки размытие/сдвиг «запирают» меню внутри шапки — на время открытия снимаем */
+@media (max-width:900px){
+  body.nav-open .header,body.nav-open .header.is-scrolled,body.nav-open .header.is-hidden{transition:none;transform:none;-webkit-backdrop-filter:none;backdrop-filter:none;background:transparent;box-shadow:none}
+}
