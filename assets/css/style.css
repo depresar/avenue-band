@@ -722,3 +722,8 @@ body.is-revealed .hero__title .line{overflow:visible}
   .stat{aspect-ratio:3/2;height:auto}
   .stat:nth-child(1) img{object-position:50% 25%}
 }
+
+/* Подвал: разработчик сайта */
+.footer__dev b{font-weight:600;color:var(--text);transition:color .3s}
+.footer__dev:hover b{color:var(--red)}
+@media (min-width:768px){ .footer__dev{margin-left:auto} }
