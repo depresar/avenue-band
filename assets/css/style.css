@@ -705,3 +705,20 @@ body.is-revealed .hero__title .line{overflow:visible}
 @media (max-width:900px){
   body.nav-open .header,body.nav-open .header.is-scrolled,body.nav-open .header.is-hidden{transition:none;transform:none;-webkit-backdrop-filter:none;backdrop-filter:none;background:transparent;box-shadow:none}
 }
+
+/* Обложка: бронь — в шапке и в круглом бейдже, большую кнопку убираем и на десктопе */
+.hero__cta .btn[data-open="booking"]{display:none}
+
+/* ============ Фото без обрезанных лиц: пропорции рамок = пропорции снимков ============ */
+.gallery__main{aspect-ratio:3/2;height:auto}
+.fcard__media{aspect-ratio:900/793;height:auto}
+@media (min-width:901px){
+  /* галерея целиком помещается в экран, но фото не режется */
+  .gallery{max-width:max(640px,calc((100svh - 200px) * 1.5));margin-inline:auto}
+  .gallery__main{aspect-ratio:3/2;height:auto}
+  .fcard__media{aspect-ratio:900/793;height:auto}
+}
+@media (max-width:767px){
+  .stat{aspect-ratio:3/2;height:auto}
+  .stat:nth-child(1) img{object-position:50% 25%}
+}
