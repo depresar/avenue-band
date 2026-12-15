@@ -141,12 +141,8 @@
       "poster": "assets/video/poster/concert-2026.jpg"
     },
     {
-      "video": "assets/video/456240351.mp4",
-      "poster": "assets/video/poster/456240351.jpg"
-    },
-    {
-      "video": "assets/video/456240344.mp4",
-      "poster": "assets/video/poster/456240344.jpg"
+      "video": "assets/video/456240162.mp4",
+      "poster": "assets/video/poster/456240162.jpg"
     },
     {
       "video": "assets/video/456240354.mp4",
@@ -157,8 +153,12 @@
       "poster": "assets/video/poster/456240327.jpg"
     },
     {
-      "video": "assets/video/456240162.mp4",
-      "poster": "assets/video/poster/456240162.jpg"
+      "video": "assets/video/456240351.mp4",
+      "poster": "assets/video/poster/456240351.jpg"
+    },
+    {
+      "video": "assets/video/456240344.mp4",
+      "poster": "assets/video/poster/456240344.jpg"
     }
   ],
   "looks": [
